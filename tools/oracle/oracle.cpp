@@ -68,7 +68,7 @@ int main(int argc, char **argv)
         {QStringLiteral("cursorpath"), runCursorPath},
         {QStringLiteral("zoomtimeline"), runZoomTimeline},
         {QStringLiteral("project"), runProject},
-        {QStringLiteral("omarchypaths"), runOmarchyPaths},
+        {QStringLiteral("sigmaospaths"), runSigmaOSPaths},
         {QStringLiteral("theme"), runTheme},
         {QStringLiteral("cliptimeline"), runClipTimeline},
         {QStringLiteral("cameratimeline"), runCameraTimeline},

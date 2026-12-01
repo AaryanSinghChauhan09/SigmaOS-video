@@ -10,7 +10,7 @@ use crate::recorder::state;
 use omareel_core::compat::qdir;
 use omareel_core::compat::qjson::Object;
 use omareel_core::compat::qnumber;
-use omareel_core::omarchy_paths;
+use omareel_core::sigmaos_paths;
 use omareel_core::recording_preferences::RecordingPreferences;
 use std::io::Write;
 
@@ -65,7 +65,7 @@ pub fn record_command(arguments: &[String], out: &mut dyn Write, err: &mut dyn W
         return usage(err, "--with-webcam cannot be combined with --no-webcam");
     }
     let mut options = RecordOptions {
-        output_directory: omarchy_paths::recordings_directory(),
+        output_directory: sigmaos_paths::recordings_directory(),
         ..RecordOptions::default()
     };
     let preferences = RecordingPreferences::load();

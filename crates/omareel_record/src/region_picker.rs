@@ -1,6 +1,6 @@
 //! `RegionPicker` (`src/record/RegionPicker.cpp`): what `omareel record` captures. Hyprland's
 //! monitors come from `hyprctl -j monitors`; a region or window is picked with
-//! `omarchy-capture-region` or `slurp` (fed the visible windows' rectangles); and when
+//! `sigmaos-capture-region` or `slurp` (fed the visible windows' rectangles); and when
 //! gpu-screen-recorder will do the capture, a monitor it cannot capture is swapped for one it
 //! can.
 //!
@@ -363,7 +363,7 @@ fn monitor_region(monitor: &Monitor, mode: CaptureMode) -> CaptureRegion {
 }
 
 /// `RegionPicker::pick`: the region to record in `mode`. Fullscreen takes the focused monitor
-/// (the last focused one). A region comes from `omarchy-capture-region smart --match-monitor`
+/// (the last focused one). A region comes from `sigmaos-capture-region smart --match-monitor`
 /// when it is installed, otherwise from `slurp -f "%x,%y %wx%h"` (`-r` first for a window),
 /// fed the window rectangles; a picker that exits non-zero means "Selection cancelled". A
 /// `monitor:<name>` answer is that monitor whole; a click in Region mode snaps to the window
@@ -402,9 +402,9 @@ pub fn pick(mode: CaptureMode, is_supported: &dyn Fn() -> bool) -> Pick {
     let mut arguments: Vec<String>;
     let mut standard_input = Vec::new();
     if mode == CaptureMode::Region
-        && !qstandardpaths::find_executable("omarchy-capture-region").is_empty()
+        && !qstandardpaths::find_executable("sigmaos-capture-region").is_empty()
     {
-        program = "omarchy-capture-region";
+        program = "sigmaos-capture-region";
         arguments = vec!["smart".into(), "--match-monitor".into()];
     } else {
         program = "slurp";

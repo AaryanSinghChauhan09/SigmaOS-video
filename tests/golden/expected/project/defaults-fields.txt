@@ -21,7 +21,7 @@ zoomStyle.snapToEdgesRatio	0.25
 zoomStyle.instantAnimation	false
 zoomStyle.motionBlur	0
 background.type	"wallpaper"
-background.wallpaper	"omarchy:current"
+background.wallpaper	"sigmaos:current"
 background.gradient.angle	135
 background.gradient.stops.size	2
 background.gradient.stops[0].color	Rgb ffff8a8a0000ffff #ffff8a00
@@ -112,7 +112,7 @@ zoomStyle.snapToEdgesRatio	0.25
 zoomStyle.instantAnimation	false
 zoomStyle.motionBlur	0
 background.type	"wallpaper"
-background.wallpaper	"omarchy:current"
+background.wallpaper	"sigmaos:current"
 background.gradient.angle	135
 background.gradient.stops.size	2
 background.gradient.stops[0].color	Rgb ffff8a8a0000ffff #ffff8a00
@@ -203,7 +203,7 @@ zoomStyle.snapToEdgesRatio	0.25
 zoomStyle.instantAnimation	false
 zoomStyle.motionBlur	0
 background.type	"wallpaper"
-background.wallpaper	"omarchy:current"
+background.wallpaper	"sigmaos:current"
 background.gradient.angle	135
 background.gradient.stops.size	2
 background.gradient.stops[0].color	Rgb ffff8a8a0000ffff #ffff8a00
@@ -294,7 +294,7 @@ zoomStyle.snapToEdgesRatio	0.25
 zoomStyle.instantAnimation	false
 zoomStyle.motionBlur	0
 background.type	"wallpaper"
-background.wallpaper	"omarchy:current"
+background.wallpaper	"sigmaos:current"
 background.gradient.angle	135
 background.gradient.stops.size	2
 background.gradient.stops[0].color	Rgb ffff8a8a0000ffff #ffff8a00
@@ -385,7 +385,7 @@ zoomStyle.snapToEdgesRatio	0.25
 zoomStyle.instantAnimation	false
 zoomStyle.motionBlur	0
 background.type	"wallpaper"
-background.wallpaper	"omarchy:current"
+background.wallpaper	"sigmaos:current"
 background.gradient.angle	135
 background.gradient.stops.size	2
 background.gradient.stops[0].color	Rgb ffff8a8a0000ffff #ffff8a00
@@ -476,7 +476,7 @@ zoomStyle.snapToEdgesRatio	0.25
 zoomStyle.instantAnimation	false
 zoomStyle.motionBlur	0
 background.type	"wallpaper"
-background.wallpaper	"omarchy:current"
+background.wallpaper	"sigmaos:current"
 background.gradient.angle	135
 background.gradient.stops.size	2
 background.gradient.stops[0].color	Rgb ffff8a8a0000ffff #ffff8a00
@@ -567,7 +567,7 @@ zoomStyle.snapToEdgesRatio	0.25
 zoomStyle.instantAnimation	false
 zoomStyle.motionBlur	0
 background.type	"wallpaper"
-background.wallpaper	"omarchy:current"
+background.wallpaper	"sigmaos:current"
 background.gradient.angle	135
 background.gradient.stops.size	2
 background.gradient.stops[0].color	Rgb ffff8a8a0000ffff #ffff8a00
@@ -650,7 +650,7 @@ zoomStyle.snapToEdgesRatio	0.25
 zoomStyle.instantAnimation	false
 zoomStyle.motionBlur	0
 background.type	"wallpaper"
-background.wallpaper	"omarchy:current"
+background.wallpaper	"sigmaos:current"
 background.gradient.angle	135
 background.gradient.stops.size	0
 background.color	Rgb 1a1a1b1b2626ffff #ff1a1b26

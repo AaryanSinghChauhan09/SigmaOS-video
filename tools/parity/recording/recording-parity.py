@@ -7,7 +7,7 @@
 (a short root: Hyprland's socket paths must fit in 108 bytes). Every case runs with OLD and then
 NEW, with logging shims first on PATH (shim.c, built here) in front of ffmpeg, ffprobe, hyprctl,
 pactl, gpu-screen-recorder and the notification and indicator stubs; slurp and
-omarchy-capture-region answer by themselves, and fake-gsr.py stands in for gpu-screen-recorder
+sigmaos-capture-region answer by themselves, and fake-gsr.py stands in for gpu-screen-recorder
 where the nested output cannot be captured by it. For each case the CLI's exit codes and output,
 the state file while recording, the bundle (files, capture.json and recording.json, input.jsonl's
 schema, the video's streams and frame grid, the thumbnail), last-error.txt, every program's argv
@@ -54,10 +54,10 @@ def real(name):
     found = shutil.which(name, path=base_path)
     assert found, name
     return found
-targets = {name: real(name) for name in ('ffmpeg', 'ffprobe', 'hyprctl', 'pactl', 'omarchy-notification-send',
-                                          'omarchy-shell', 'gpu-screen-recorder')}
+targets = {name: real(name) for name in ('ffmpeg', 'ffprobe', 'hyprctl', 'pactl', 'sigmaos-notification-send',
+                                          'sigmaos-shell', 'gpu-screen-recorder')}
 targets['slurp'] = str(here / 'fake-slurp.sh')
-targets['omarchy-capture-region'] = str(here / 'fake-capture-region.sh')
+targets['sigmaos-capture-region'] = str(here / 'fake-capture-region.sh')
 subprocess.run(['cc', '-O2', '-o', str(shims / 'shim'), str(here / 'shim.c')], check=True)
 for name in targets:
     shutil.copy(shims / 'shim', shims / name)
@@ -201,7 +201,7 @@ def normalise_call(call, names):
     role = call['role']
     if not role.startswith('__') and role not in ('record',):
         role = 'detached'
-    if program in ('omarchy-notification-send', 'omarchy-shell'):
+    if program in ('sigmaos-notification-send', 'sigmaos-shell'):
         role = 'any'
     if program == 'hyprctl' and argv[1:] == ['-j', 'layers']:
         argv = argv[:1] + ['-j', 'layers']

@@ -1,4 +1,4 @@
-//! Where Omarchy keeps its state, and what omareel reads from there (`OmarchyPaths`).
+//! Where SigmaOS keeps its state, and what omareel reads from there (`SigmaOSPaths`).
 //!
 //! `generateWallpaperThumbnail` stays in C++ (`EditorShims`, crates/omareel_qt/cpp/EditorBase.cpp):
 //! it decodes and scales the image with `QImage`.
@@ -11,11 +11,11 @@ use std::collections::{BTreeMap, HashSet};
 /// The name filters the wallpaper listings use.
 const IMAGE_FILTERS: [&str; 4] = ["*.png", "*.jpg", "*.jpeg", "*.webp"];
 
-/// The current Omarchy state directory, or `OMAREEL_OMARCHY_STATE_DIR`.
+/// The current SigmaOS state directory, or `OMAREEL_SIGMAOS_STATE_DIR`.
 pub fn state_root() -> String {
-    match qdir::env_var("OMAREEL_OMARCHY_STATE_DIR") {
+    match qdir::env_var("OMAREEL_SIGMAOS_STATE_DIR") {
         Some(path) if !path.is_empty() => qdir::absolute_path(&path),
-        _ => qdir::file_path(&qdir::home_path(), ".local/state/omarchy/current"),
+        _ => qdir::file_path(&qdir::home_path(), ".local/state/sigmaos/current"),
     }
 }
 
@@ -37,7 +37,7 @@ fn current_theme_name_in(state_root: &str) -> String {
     }
 }
 
-/// The wallpaper Omarchy shows: the target of the state directory's `background` link when
+/// The wallpaper SigmaOS shows: the target of the state directory's `background` link when
 /// that is a file, otherwise the first image (by name) in the theme's `backgrounds`; empty
 /// when there is none. Canonical, so symlinks are resolved.
 pub fn current_background() -> String {
@@ -76,13 +76,13 @@ pub struct BackgroundGroup {
 }
 
 /// Where themes live, in the order they are scanned: the user's own, then the local share,
-/// then Omarchy's system themes.
+/// then SigmaOS's system themes.
 pub fn theme_roots() -> Vec<String> {
     let home = qdir::home_path();
     vec![
-        qdir::file_path(&home, ".config/omarchy/themes"),
-        qdir::file_path(&home, ".local/share/omarchy/themes"),
-        "/usr/share/omarchy/themes".to_owned(),
+        qdir::file_path(&home, ".config/sigmaos/themes"),
+        qdir::file_path(&home, ".local/share/sigmaos/themes"),
+        "/usr/share/sigmaos/themes".to_owned(),
     ]
 }
 
@@ -353,7 +353,7 @@ mod tests {
         assert_eq!(background_groups(&roots, &state).len(), 2);
     }
 
-    // test_omarchypaths.cpp's currentBackgroundUsesSymlinkThenFallback.
+    // test_sigmaospaths.cpp's currentBackgroundUsesSymlinkThenFallback.
     #[test]
     fn current_background_uses_symlink_then_fallback() {
         let scratch = Scratch::new("symlink");

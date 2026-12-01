@@ -285,7 +285,7 @@ fn cases_txt() -> String {
                     environment_label: &str,
                     set: &[(&str, &str)],
                     family: Option<&str>| {
-        h.set_env("OMAREEL_OMARCHY_STATE_DIR", state);
+        h.set_env("OMAREEL_SIGMAOS_STATE_DIR", state);
         apply_environment(&h, set);
         let theme = Theme::new(family.map(str::to_owned));
         out.section(label);
@@ -348,7 +348,7 @@ fn cases_txt() -> String {
 
     // reload() re-reads the files but keeps the radius when hyprctl stops answering.
     let state = make_state(&h, "reload", "tokyo-night", tokyo_night);
-    h.set_env("OMAREEL_OMARCHY_STATE_DIR", &state);
+    h.set_env("OMAREEL_SIGMAOS_STATE_DIR", &state);
     apply_environment(&h, &[("OMAREEL_ORACLE_HYPRCTL_OUTPUT", r#"{"int": 14}"#)]);
     let mut theme = Theme::new(None);
     out.section("reload: constructed with tokyo-night and hyprctl int 14");

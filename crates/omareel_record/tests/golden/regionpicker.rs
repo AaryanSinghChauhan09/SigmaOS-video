@@ -1,5 +1,5 @@
 //! regionpicker: `region_picker` against `src/record/RegionPicker.cpp` (README "regionpicker"),
-//! with hyprctl, gpu-screen-recorder, slurp and omarchy-capture-region answered by the replay
+//! with hyprctl, gpu-screen-recorder, slurp and sigmaos-capture-region answered by the replay
 //! shims. The oracle has no compositor, so `ScreenCapture::isSupported()` was false; the tests
 //! give `capturable_monitor` and `pick` that answer.
 

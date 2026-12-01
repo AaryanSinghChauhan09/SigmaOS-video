@@ -5,12 +5,12 @@ use crate::compat::qcolor::QColor;
 use crate::compat::qdir::FileInfo;
 use crate::compat::qjson::{Object, Value};
 use crate::compat::qurl;
-use crate::omarchy_paths;
+use crate::sigmaos_paths;
 use crate::theme;
 
 impl Document {
     /// `projectMap()` as JSON: `Project::toJson()` with `background.resolvedImage` (the image or
-    /// wallpaper as a file URL, `omarchy:current` resolved, `""` for none) and, for each clip,
+    /// wallpaper as a file URL, `sigmaos:current` resolved, `""` for none) and, for each clip,
     /// `layout` (always present), `kind` ("media" or "recording"), `lower` and `upper` (how far
     /// its in and out may move), `missing`, and for inserted clips `mediaName`.
     ///
@@ -27,8 +27,8 @@ impl Document {
         let mut background = result.value("background").to_object();
         let image = match self.project.background.type_.as_str() {
             "image" => self.project.background.image.clone(),
-            "wallpaper" if self.project.background.wallpaper == "omarchy:current" => {
-                omarchy_paths::current_background()
+            "wallpaper" if self.project.background.wallpaper == "sigmaos:current" => {
+                sigmaos_paths::current_background()
             }
             "wallpaper" => self.project.background.wallpaper.clone(),
             _ => String::new(),

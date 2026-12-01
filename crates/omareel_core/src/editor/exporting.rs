@@ -8,7 +8,7 @@ use crate::compat::qdir::{self, FileInfo};
 use crate::compat::qnumber;
 use crate::compat::qround::{q_fuzzy_compare, q_round};
 use crate::compat::qstring;
-use crate::omarchy_paths;
+use crate::sigmaos_paths;
 
 /// What `exportTo`'s `QVariantMap settings` hold, read as the C++ read them:
 /// `settings.value("fps", 0).toInt()`, `settings.value("height", 0).toInt()` and
@@ -142,7 +142,7 @@ impl Document {
     pub fn default_export_path(&self, format: &str) -> String {
         let suffix = if format == "gif" { ".gif" } else { ".mp4" };
         qdir::file_path(
-            &omarchy_paths::recordings_directory(),
+            &sigmaos_paths::recordings_directory(),
             &format!("{}{suffix}", self.project.name),
         )
     }

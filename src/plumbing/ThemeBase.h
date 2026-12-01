@@ -9,7 +9,7 @@
 namespace Omareel {
 
 // The Qt side of the theme object, which is Rust (crates/omareel_qt/src/theme.rs): it watches
-// the Omarchy theme files and asks for a reload 220 ms after they change.
+// the SigmaOS theme files and asks for a reload 220 ms after they change.
 class ThemeBase : public QObject
 {
     Q_OBJECT

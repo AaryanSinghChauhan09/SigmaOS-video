@@ -2,7 +2,7 @@
 #include <hyprland/src/render/OpenGL.hpp>
 #include <hyprland/src/render/Renderer.hpp>
 // CMake sets OMAREEL_HYPRLAND_MINOR from the headers' version.h. 0.56 is built only while
-// Omarchy's stable channel runs it; each #if below goes with it.
+// SigmaOS's stable channel runs it; each #if below goes with it.
 #if OMAREEL_HYPRLAND_MINOR >= 57
 #include <hyprland/src/render/Context.hpp>
 #endif

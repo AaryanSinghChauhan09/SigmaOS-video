@@ -41,14 +41,14 @@ private slots:
         QVERIFY(colors.open(QIODevice::WriteOnly));
         colors.write("background = \"#faf4ed\"\nforeground = \"#a9b1d\"\n");
         colors.close();
-        const QByteArray previous = qgetenv("OMAREEL_OMARCHY_STATE_DIR");
-        qputenv("OMAREEL_OMARCHY_STATE_DIR", state.path().toUtf8());
+        const QByteArray previous = qgetenv("OMAREEL_SIGMAOS_STATE_DIR");
+        qputenv("OMAREEL_SIGMAOS_STATE_DIR", state.path().toUtf8());
         Theme theme;
         const QColor hairline = theme.property("hairline").value<QColor>();
         QVERIFY(!hairline.isValid());
         QCOMPARE(hairline.rgba64().alpha(), quint16(qRound(.10f * 65535)));
         QVERIFY(!theme.property("foreground").value<QColor>().isValid());
-        qputenv("OMAREEL_OMARCHY_STATE_DIR", previous);
+        qputenv("OMAREEL_SIGMAOS_STATE_DIR", previous);
     }
 
     void initTestCase()

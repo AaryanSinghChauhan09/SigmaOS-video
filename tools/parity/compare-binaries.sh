@@ -3,7 +3,7 @@
 # their exit codes, and the editor and launcher they draw. Used to check that moving code to
 # Rust changed nothing: compare-binaries.sh <old omareel> <new omareel>.
 #
-# Everything runs in a scratch HOME with fixed XDG directories, an Omarchy state directory made
+# Everything runs in a scratch HOME with fixed XDG directories, an SigmaOS state directory made
 # from tests/golden/corpus/themes, and the golden shims for fc-match and hyprctl first on PATH,
 # so both binaries see exactly the same world.
 set -euo pipefail
@@ -21,7 +21,7 @@ chmod 700 "$scratch/runtime"
 # Only the fc-match and hyprctl shims: the golden ffprobe shim replays recordings for the
 # mediaprobe goldens and refuses every other call, so both binaries need the real ffprobe.
 ln -s "$root/tests/golden/shims/fc-match" "$root/tests/golden/shims/hyprctl" "$scratch/shims/"
-state="$scratch/state/omarchy"
+state="$scratch/state/sigmaos"
 mkdir -p "$state/theme"
 cp "$root/tests/golden/corpus/themes/tokyo-night/colors.toml" "$state/theme/"
 [[ -f "$root/tests/golden/corpus/themes/tokyo-night/shell.toml" ]] && cp "$root/tests/golden/corpus/themes/tokyo-night/shell.toml" "$state/theme/"
@@ -34,7 +34,7 @@ run() { # run <old|new> <name> <args...>: stdout, stderr and status go to out/<n
     env -i HOME="$scratch/home" XDG_CONFIG_HOME="$scratch/config" XDG_CACHE_HOME="$scratch/cache" \
         XDG_STATE_HOME="$scratch/state" XDG_DATA_HOME="$scratch/data" XDG_RUNTIME_DIR="$scratch/runtime" \
         PATH="$scratch/shims:/usr/bin:/bin" LANG=C.UTF-8 TZ=UTC \
-        OMAREEL_OMARCHY_STATE_DIR="$state" QT_QPA_PLATFORM=offscreen OMAREEL_THEME_RADIUS=8 \
+        OMAREEL_SIGMAOS_STATE_DIR="$state" QT_QPA_PLATFORM=offscreen OMAREEL_THEME_RADIUS=8 \
         "${EXTRA_ENV[@]}" "$binary" "$@" > "$scratch/out/$name.$side.stdout" 2> "$scratch/out/$name.$side.stderr"
     echo $? > "$scratch/out/$name.$side.status"
     set -e

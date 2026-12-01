@@ -29,8 +29,8 @@ The plugin can be built for more Hyprland versions at once:
 `include/hyprland` and the `include/aquamarine`, `include/hyprutils` and
 `include/hyprgraphics` that Hyprland was built with (unpacked from those
 packages). Each such build goes to `hyprland-<version>/` beside the main one, and
-installs to `/usr/lib/omareel/hyprland-<version>/`. The Omarchy package builds one
-for Hyprland 0.56.2 while Omarchy's stable channel runs it; the source keeps the
+installs to `/usr/lib/omareel/hyprland-<version>/`. The SigmaOS package builds one
+for Hyprland 0.56.2 while SigmaOS's stable channel runs it; the source keeps the
 0.56 interfaces behind `OMAREEL_HYPRLAND_MINOR`, which CMake sets from the
 headers' `version.h`. Drop those `#else` branches with 0.56.
 
@@ -92,7 +92,7 @@ holds a trampoline that runs the moved instruction and continues in the
 original. PC-relative instructions are refused rather than relocated. A `bti c`
 or `paciasp` landing pad stays where it is and the instruction after it moves;
 for `paciasp` the return address is authenticated before the hook and signed
-again for the original, and a BTI-guarded page stays guarded. In Omarchy's
+again for the original, and a BTI-guarded page stays guarded. In SigmaOS's
 aarch64 0.56.2 and 0.57.1 builds both functions start with `stp x29, x30, [sp, #-N]!`.
 `test_arm64hook` runs under ctest on aarch64. From x86-64 it can be built with
 clang against an Arch Linux ARM sysroot and run with `qemu-aarch64-static -cpu max`,

@@ -13,7 +13,7 @@ same after each one: same commands, same files written byte for byte, same pixel
 | `crates/omareel_qt` | The one Rust static library linked into the C++ binary: CXX-Qt objects and C++-callable functions that expose `omareel_core` and `omareel_record` to QML and C++. |
 | `crates/omareel_qt/cpp` | C++ that calls into Rust and is compiled into the same archive by the crate's build script: `EditorBase` (the editor object's C++ base), `Exporter` (the export render loop over the Rust export job), and `LauncherBase` and `RecordingBarBase`, the C++ bases of the launcher and recording bar objects. |
 | `src/plumbing` | C++ that Rust drives: Qt-only pieces (the editor's players, GL export rendering, the camera, file watchers). |
-| `src/` (rest) | The C++ above Rust that is left: `main.cpp` (command dispatch, fonts, and the windows: the editor's, the launcher's, and the recording bar's, countdown's and self-view's layer-shell surfaces), `FrameSource` and the video decoding setup in `src/render`, and the capture test client in `src/ui`. All of omareel's logic is Rust: the editor's C++ (`Project`, the timelines and tracks) and the recording side's (`src/record`, `OmarchyPaths` and `RecordingPreferences` in `src/core`, the launcher, recording bar and microphone meter in `src/ui`) are deleted, and their unit tests' cases are `#[test]`s in the crates. The C++ tests left are `test_editor` and `test_exporter_smoke`, which drive the Rust editor and exporter through QML, and `test_cameracapture`, for the camera's frame packing and pacing in plumbing. |
+| `src/` (rest) | The C++ above Rust that is left: `main.cpp` (command dispatch, fonts, and the windows: the editor's, the launcher's, and the recording bar's, countdown's and self-view's layer-shell surfaces), `FrameSource` and the video decoding setup in `src/render`, and the capture test client in `src/ui`. All of omareel's logic is Rust: the editor's C++ (`Project`, the timelines and tracks) and the recording side's (`src/record`, `SigmaOSPaths` and `RecordingPreferences` in `src/core`, the launcher, recording bar and microphone meter in `src/ui`) are deleted, and their unit tests' cases are `#[test]`s in the crates. The C++ tests left are `test_editor` and `test_exporter_smoke`, which drive the Rust editor and exporter through QML, and `test_cameracapture`, for the camera's frame packing and pacing in plumbing. |
 | `plugin/` | The Hyprland capture exclusion plugin, C++ built against Hyprland's headers and loaded into the compositor; it stays C++. |
 
 The layering only goes one way, which keeps static-library linking free of cycles:
@@ -123,7 +123,7 @@ started (CXX-Qt 0.10, Qt 6.11):
 - `main.cpp` still dispatches the recording commands where it did, after the `QGuiApplication`
   exists (so the daemon's environment and Qt's own start-up stay as they were), and hands them to
   `omareel_qt::record`. `__record-gsr` stays first in `main()`: it only `execvp`s
-  gpu-screen-recorder with that argv[0], which Omarchy's REC indicator matches.
+  gpu-screen-recorder with that argv[0], which SigmaOS's REC indicator matches.
 - The screen capture has its own Wayland connection, as the C++ had: `wayland-client` with its
   pure-Rust backend, connected the way `wl_display_connect(NULL)` connects, and the
   `ext-image-copy-capture-v1` protocols from `wayland-protocols` (the same XML as

@@ -319,7 +319,7 @@ static void configureOverlayRule(const QString &scope)
     const QString expression = QStringLiteral(
         "hl.layer_rule({ name = '%1-private', enabled = false }); "
         "hl.layer_rule({ name = '%1-display', match = { namespace = '%1' }, no_anim = true })").arg(scope);
-    // Hyprland 0.56 with a hyprlang configuration (Omarchy's stable channel) answers eval with
+    // Hyprland 0.56 with a hyprlang configuration (SigmaOS's stable channel) answers eval with
     // "eval is only supported with the lua config manager" and takes the rule as a keyword.
     if (!hyprctlAccepted({QStringLiteral("eval"), expression})
         && !hyprctlAccepted({QStringLiteral("keyword"), QStringLiteral("layerrule"),
@@ -450,7 +450,7 @@ int main(int argc, char **argv)
     if (waitingEditor(argc, argv) || waitingBar(argc, argv)) installOpenRequest();
     if (waitingBar(argc, argv)) omareel::record::registerWaitingBar();
     omareel::cli::installMessageHandler();
-    // QProcess resolves executables to absolute paths, but Omarchy's REC indicator intentionally
+    // QProcess resolves executables to absolute paths, but SigmaOS's REC indicator intentionally
     // matches an argv[0] beginning with "gpu-screen-recorder". Preserve that public contract.
     if (argc > 1 && std::strcmp(argv[1], "__record-gsr") == 0) {
         std::vector<char *> gsrArguments;
@@ -803,7 +803,7 @@ int main(int argc, char **argv)
         engine.rootContext()->setContextProperty(QStringLiteral("theme"), &theme);
         engine.rootContext()->setContextProperty(QStringLiteral("editor"), &editor);
         engine.rootContext()->setContextProperty(QStringLiteral("comp"), &editor);
-        QObject::connect(&theme, &Theme::sourceChanged, &editor, &Editor::refreshOmarchyTheme);
+        QObject::connect(&theme, &Theme::sourceChanged, &editor, &Editor::refreshSigmaOSTheme);
         engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Omareel/Main.qml")));
         if (engine.rootObjects().isEmpty()) return 2;
         if (qEnvironmentVariableIntValue("OMAREEL_PREVIEW_STATS") == 1)

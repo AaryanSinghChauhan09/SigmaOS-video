@@ -479,7 +479,7 @@ mod tests {
             .collect()
     }
 
-    // tests/test_omarchypaths.cpp themeDerivesShadesAndMode
+    // tests/test_sigmaospaths.cpp themeDerivesShadesAndMode
     #[test]
     fn derives_shades_and_mode() {
         let mut colors = values(&[

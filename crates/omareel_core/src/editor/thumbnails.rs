@@ -10,7 +10,7 @@ use crate::compat::qnumber;
 use crate::compat::qprocess;
 use crate::compat::qround::q_round;
 use crate::compat::qurl;
-use crate::omarchy_paths;
+use crate::sigmaos_paths;
 use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 
 /// How many filmstrip frames may wait to be built. Each frame asked for can bring its
@@ -753,11 +753,11 @@ impl Document {
             return cache.groups.clone();
         }
         let mut result = Vec::new();
-        for group in omarchy_paths::theme_background_groups() {
+        for group in sigmaos_paths::theme_background_groups() {
             let mut wallpapers = Vec::new();
             for path in &group.paths {
                 let file = FileInfo::new(path.as_str());
-                let thumbnail = omarchy_paths::wallpaper_thumbnail_path(path);
+                let thumbnail = sigmaos_paths::wallpaper_thumbnail_path(path);
                 let ready = FileInfo::new(thumbnail.as_str()).is_file();
                 wallpapers.push(Wallpaper {
                     name: file.complete_base_name(),

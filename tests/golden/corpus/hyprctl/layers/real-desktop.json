@@ -10,7 +10,7 @@
                     "w": 1920,
                     "h": 1080,
                     "alpha": 1,
-                    "namespace": "omarchy-background",
+                    "namespace": "sigmaos-background",
                     "pid": 1441
                 }
         ],
@@ -24,7 +24,7 @@
                     "w": 1920,
                     "h": 26,
                     "alpha": 1,
-                    "namespace": "omarchy-bar",
+                    "namespace": "sigmaos-bar",
                     "pid": 1441
                 }
         ],
@@ -36,7 +36,7 @@
                     "w": 1920,
                     "h": 1080,
                     "alpha": 1,
-                    "namespace": "omarchy-notifications",
+                    "namespace": "sigmaos-notifications",
                     "pid": 1441
                 }
         ]

@@ -21,7 +21,7 @@ use omareel_core::compat::qdir::{self, FileInfo};
 use omareel_core::compat::qprocess::{ChannelMode, ExitStatus, Process, ProcessState};
 use omareel_core::compat::qstring;
 use omareel_core::microphone_meter::{MicrophoneLevel, SampleFormat};
-use omareel_core::omarchy_paths;
+use omareel_core::sigmaos_paths;
 use omareel_core::recording_preferences::RecordingPreferences;
 use omareel_record::camera::{self, CameraDevice, CameraFormat};
 use omareel_record::capture_exclusion;
@@ -1000,7 +1000,7 @@ impl qobject::Launcher {
     }
 
     fn show_recordings_folder(self: Pin<&mut Self>) {
-        let path = omarchy_paths::recordings_directory();
+        let path = sigmaos_paths::recordings_directory();
         qdir::mkpath(&path);
         if !qobject::open_folder(&qstring(&path)) {
             self.error_occurred(qstring("Could not open the recordings folder"));

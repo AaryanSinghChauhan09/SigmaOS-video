@@ -299,7 +299,7 @@ pub fn run_optional_detached<S: AsRef<str>>(program: &str, arguments: &[S]) {
 /// `notifyStopFailure(detail)`: a critical desktop notification that lasts five seconds.
 pub fn notify_stop_failure(detail: &str) {
     run_optional_detached(
-        "omarchy-notification-send",
+        "sigmaos-notification-send",
         &[
             "-u",
             "critical",

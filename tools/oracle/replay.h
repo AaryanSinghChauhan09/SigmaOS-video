@@ -1,7 +1,7 @@
 #pragma once
 
 // Scenarios for the replay shims (tests/golden/shims/replay.sh): the programs the recording side
-// starts (hyprctl, gpu-screen-recorder, slurp, omarchy-capture-region, pactl, ffmpeg) answer from
+// starts (hyprctl, gpu-screen-recorder, slurp, sigmaos-capture-region, pactl, ffmpeg) answer from
 // a directory of canned replies, and every call is logged, so the oracle records both what the
 // C++ did with the answers and what it asked. tests/golden/README.md, "Replayed programs".
 

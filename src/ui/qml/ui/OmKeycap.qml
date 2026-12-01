@@ -1,6 +1,6 @@
 import QtQuick
 
-// Keyboard key in the Omarchy monospace, with a slightly deeper bottom edge.
+// Keyboard key in the SigmaOS monospace, with a slightly deeper bottom edge.
 Rectangle {
     id: root
     property alias text: label.text

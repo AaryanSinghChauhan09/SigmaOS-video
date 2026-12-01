@@ -595,7 +595,7 @@ ApplicationWindow {
             OmSeparator { Layout.fillWidth: true }
             Label {
                 Layout.fillWidth: true
-                text: "omareel " + Qt.application.version + "  ·  made for Omarchy"
+                text: "omareel " + Qt.application.version + "  ·  made for SigmaOS"
                 color: theme.textFaint
                 font.family: theme.monoFamily
                 font.pixelSize: theme.type.caption

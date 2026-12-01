@@ -7,7 +7,7 @@
 //! oracle's replay scenarios, file listings and timestamp masks.
 //!
 //! The programs the recording side starts (hyprctl, gpu-screen-recorder, slurp,
-//! omarchy-capture-region, pactl, ffmpeg) are the golden shims, first on the hermetic `PATH`,
+//! sigmaos-capture-region, pactl, ffmpeg) are the golden shims, first on the hermetic `PATH`,
 //! answering from a replay directory. Some scenarios wait for timeouts on purpose (hyprctl's 2 s,
 //! gpu-screen-recorder's 3 s, the state lock's 1 s waits), so these tests take some seconds.
 //!

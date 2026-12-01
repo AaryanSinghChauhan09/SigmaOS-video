@@ -1,7 +1,7 @@
-//! omarchypaths: `omarchy_paths` against `Omareel::OmarchyPaths` (README "omarchypaths"), in the
-//! oracle's hermetic `$HOME` with the fake Omarchy tree of `buildTree()`.
+//! sigmaospaths: `sigmaos_paths` against `Omareel::SigmaOSPaths` (README "sigmaospaths"), in the
+//! oracle's hermetic `$HOME` with the fake SigmaOS tree of `buildTree()`.
 //!
-//! `themeBackgroundGroups()` scanned the machine's `/usr/share/omarchy/themes` too, and the
+//! `themeBackgroundGroups()` scanned the machine's `/usr/share/sigmaos/themes` too, and the
 //! oracle dropped every path outside the hermetic directories (and every group left without
 //! one). Here the system root is a directory that does not exist, so nothing should be
 //! dropped; the dump filters as the oracle did and the test also checks that it filtered
@@ -15,13 +15,13 @@
 use crate::hermetic::*;
 use crate::support::*;
 use omareel_core::compat::qdir;
-use omareel_core::omarchy_paths::{self, BackgroundGroup};
+use omareel_core::sigmaos_paths::{self, BackgroundGroup};
 use std::cell::Cell;
 
 /// The oracle's `buildTree()`.
 fn build_tree(h: &Hermetic) {
-    let config = h.in_home(".config/omarchy/themes");
-    let share = h.in_home(".local/share/omarchy/themes");
+    let config = h.in_home(".config/sigmaos/themes");
+    let share = h.in_home(".local/share/sigmaos/themes");
     let touch = |path: String| write_file(&path, "image");
     for name in [
         "b.png",
@@ -70,7 +70,7 @@ fn build_tree(h: &Hermetic) {
     );
     touch(h.in_home("Pictures/outside.png"));
 
-    let state = h.in_home(".local/state/omarchy/current");
+    let state = h.in_home(".local/state/sigmaos/current");
     write_file(&format!("{state}/theme.name"), "beta\n");
     for name in [
         "current-b.png",
@@ -93,12 +93,12 @@ fn build_tree(h: &Hermetic) {
     );
 }
 
-/// [`omarchy_paths::theme_roots`] with the system root replaced by one that does not exist.
+/// [`sigmaos_paths::theme_roots`] with the system root replaced by one that does not exist.
 fn roots(h: &Hermetic) -> Vec<String> {
-    let mut roots = omarchy_paths::theme_roots();
+    let mut roots = sigmaos_paths::theme_roots();
     assert_eq!(roots.len(), 3);
-    assert_eq!(roots[2], "/usr/share/omarchy/themes");
-    roots[2] = format!("{}/no-system-themes/usr/share/omarchy/themes", h.scratch());
+    assert_eq!(roots[2], "/usr/share/sigmaos/themes");
+    roots[2] = format!("{}/no-system-themes/usr/share/sigmaos/themes", h.scratch());
     roots
 }
 
@@ -114,15 +114,15 @@ fn dump_state(out: &mut Text, h: &Hermetic, dropped: &Cell<usize>, label: &str) 
     out.section(label);
     out.row([
         "stateRoot".to_owned(),
-        quote(&h.sanitize(&omarchy_paths::state_root())),
+        quote(&h.sanitize(&sigmaos_paths::state_root())),
     ]);
     out.row([
         "currentThemeName".to_owned(),
-        quote(&omarchy_paths::current_theme_name()),
+        quote(&sigmaos_paths::current_theme_name()),
     ]);
     out.row([
         "currentBackground".to_owned(),
-        quote(&h.sanitize(&omarchy_paths::current_background())),
+        quote(&h.sanitize(&sigmaos_paths::current_background())),
     ]);
     let roots = roots(h);
     for BackgroundGroup {
@@ -130,7 +130,7 @@ fn dump_state(out: &mut Text, h: &Hermetic, dropped: &Cell<usize>, label: &str) 
         label,
         current,
         paths,
-    } in omarchy_paths::theme_background_groups_in(&roots)
+    } in sigmaos_paths::theme_background_groups_in(&roots)
     {
         let paths: Vec<String> = paths
             .iter()
@@ -153,7 +153,7 @@ fn dump_state(out: &mut Text, h: &Hermetic, dropped: &Cell<usize>, label: &str) 
             out.row(["  path".to_owned(), path]);
         }
     }
-    for path in omarchy_paths::theme_backgrounds_in(&roots) {
+    for path in sigmaos_paths::theme_backgrounds_in(&roots) {
         if hermetic(&path) {
             out.row(["themeBackgrounds".to_owned(), quote(&h.sanitize(&path))]);
         }
@@ -162,13 +162,13 @@ fn dump_state(out: &mut Text, h: &Hermetic, dropped: &Cell<usize>, label: &str) 
 
 #[test]
 fn state_txt() {
-    let h = Hermetic::new("omarchypaths");
-    h.unset_env("OMAREEL_OMARCHY_STATE_DIR");
+    let h = Hermetic::new("sigmaospaths");
+    h.unset_env("OMAREEL_SIGMAOS_STATE_DIR");
     h.unset_env("OMAREEL_RECENTS_DIR");
     build_tree(&h);
-    let state = h.in_home(".local/state/omarchy/current");
-    let config = h.in_home(".config/omarchy/themes");
-    let share = h.in_home(".local/share/omarchy/themes");
+    let state = h.in_home(".local/state/sigmaos/current");
+    let config = h.in_home(".config/sigmaos/themes");
+    let share = h.in_home(".local/share/sigmaos/themes");
     let at = |name: &str| format!("{state}/{name}");
     let dropped = Cell::new(0);
     let mut out = Text::new();
@@ -210,38 +210,38 @@ fn state_txt() {
     dump("no background link");
     std::fs::remove_dir_all(at("theme")).expect("remove theme");
     dump("no background link and no theme/backgrounds");
-    h.set_env("OMAREEL_OMARCHY_STATE_DIR", h.in_home("alt-state"));
-    dump("OMAREEL_OMARCHY_STATE_DIR absolute");
-    h.set_env("OMAREEL_OMARCHY_STATE_DIR", h.in_home("alt-state/./"));
-    dump("OMAREEL_OMARCHY_STATE_DIR with ./ and a trailing slash");
+    h.set_env("OMAREEL_SIGMAOS_STATE_DIR", h.in_home("alt-state"));
+    dump("OMAREEL_SIGMAOS_STATE_DIR absolute");
+    h.set_env("OMAREEL_SIGMAOS_STATE_DIR", h.in_home("alt-state/./"));
+    dump("OMAREEL_SIGMAOS_STATE_DIR with ./ and a trailing slash");
     h.set_env(
-        "OMAREEL_OMARCHY_STATE_DIR",
+        "OMAREEL_SIGMAOS_STATE_DIR",
         h.in_home("Pictures/../alt-state"),
     );
-    dump("OMAREEL_OMARCHY_STATE_DIR with ..");
-    h.set_env("OMAREEL_OMARCHY_STATE_DIR", "alt-state");
-    dump("OMAREEL_OMARCHY_STATE_DIR relative (working directory $HOME)");
-    h.set_env("OMAREEL_OMARCHY_STATE_DIR", h.in_home("nowhere"));
-    dump("OMAREEL_OMARCHY_STATE_DIR missing");
-    h.set_env("OMAREEL_OMARCHY_STATE_DIR", "");
-    dump("OMAREEL_OMARCHY_STATE_DIR empty");
-    h.unset_env("OMAREEL_OMARCHY_STATE_DIR");
+    dump("OMAREEL_SIGMAOS_STATE_DIR with ..");
+    h.set_env("OMAREEL_SIGMAOS_STATE_DIR", "alt-state");
+    dump("OMAREEL_SIGMAOS_STATE_DIR relative (working directory $HOME)");
+    h.set_env("OMAREEL_SIGMAOS_STATE_DIR", h.in_home("nowhere"));
+    dump("OMAREEL_SIGMAOS_STATE_DIR missing");
+    h.set_env("OMAREEL_SIGMAOS_STATE_DIR", "");
+    dump("OMAREEL_SIGMAOS_STATE_DIR empty");
+    h.unset_env("OMAREEL_SIGMAOS_STATE_DIR");
     make_symlink(&h.in_home("Pictures/outside.png"), &at("background"));
     std::fs::rename(
-        h.in_home(".config/omarchy"),
-        h.in_home(".config/omarchy-away"),
+        h.in_home(".config/sigmaos"),
+        h.in_home(".config/sigmaos-away"),
     )
     .expect("rename");
     std::fs::rename(
-        h.in_home(".local/share/omarchy"),
-        h.in_home(".local/share/omarchy-away"),
+        h.in_home(".local/share/sigmaos"),
+        h.in_home(".local/share/sigmaos-away"),
     )
     .expect("rename");
     dump("no theme folders");
     std::fs::remove_file(at("theme.name")).expect("remove theme.name");
     dump("no theme folders and no theme.name");
 
-    assert_golden("omarchypaths/state.txt", &out.into_string());
+    assert_golden("sigmaospaths/state.txt", &out.into_string());
     assert_eq!(
         dropped.get(),
         0,
@@ -251,12 +251,12 @@ fn state_txt() {
 
 #[test]
 fn recordings_directory_txt() {
-    let h = Hermetic::new("omarchypaths");
+    let h = Hermetic::new("sigmaospaths");
     let mut out = Text::new();
     let mut row = |label: &str| {
         out.row([
             label.to_owned(),
-            quote(&h.sanitize(&omarchy_paths::recordings_directory())),
+            quote(&h.sanitize(&sigmaos_paths::recordings_directory())),
         ])
     };
     let xdg_config = h.root("XDG_CONFIG_HOME");
@@ -375,7 +375,7 @@ fn recordings_directory_txt() {
     );
     h.set_env("XDG_CONFIG_HOME", "relconfig");
     row("XDG_CONFIG_HOME=relconfig (relative)");
-    assert_golden("omarchypaths/recordings-directory.txt", &out.into_string());
+    assert_golden("sigmaospaths/recordings-directory.txt", &out.into_string());
 }
 
 /// `absoluteFilePath()` UTF-8, NUL, `size()`, NUL, `lastModified().toMSecsSinceEpoch()`, as the
@@ -392,7 +392,7 @@ fn identity_of(path: &str) -> Vec<u8> {
 
 /// The oracle's `dumpThumbnailPath`.
 fn dump_thumbnail_path(out: &mut Text, h: &Hermetic, label: &str, input: &str) {
-    let result = omarchy_paths::wallpaper_thumbnail_path(input);
+    let result = sigmaos_paths::wallpaper_thumbnail_path(input);
     let identity = identity_of(input);
     let hash = qdir::sha256_hex(&identity);
     let matches = result.ends_with(&format!("/{hash}.jpg"));
@@ -418,7 +418,7 @@ fn dump_thumbnail_path(out: &mut Text, h: &Hermetic, label: &str, input: &str) {
 
 #[test]
 fn wallpaper_thumbnail_path_txt() {
-    let h = Hermetic::new("omarchypaths");
+    let h = Hermetic::new("sigmaospaths");
     let xdg_cache = h.root("XDG_CACHE_HOME");
     let wall = h.in_home("walls/wall.png");
     write_file(&wall, vec![b'w'; 12345]);
@@ -475,7 +475,7 @@ fn wallpaper_thumbnail_path_txt() {
         "/nonexistent/oracle/wall.png",
     );
     assert_golden(
-        "omarchypaths/wallpaper-thumbnail-path.txt",
+        "sigmaospaths/wallpaper-thumbnail-path.txt",
         &out.into_string(),
     );
 }
@@ -487,14 +487,14 @@ fn wallpaper_thumbnail_path_txt() {
 fn path_variables_decode_as_qt_does() {
     use std::ffi::OsStr;
     use std::os::unix::ffi::OsStrExt;
-    let h = Hermetic::new("omarchypaths");
-    h.set_env("OMAREEL_OMARCHY_STATE_DIR", OsStr::from_bytes(b"/s\xffx"));
-    assert_eq!(omarchy_paths::state_root(), "/s\u{fffd}x");
+    let h = Hermetic::new("sigmaospaths");
+    h.set_env("OMAREEL_SIGMAOS_STATE_DIR", OsStr::from_bytes(b"/s\xffx"));
+    assert_eq!(sigmaos_paths::state_root(), "/s\u{fffd}x");
     h.set_env(
-        "OMAREEL_OMARCHY_STATE_DIR",
+        "OMAREEL_SIGMAOS_STATE_DIR",
         OsStr::from_bytes(b"\xef\xbb\xbf/s"),
     );
-    assert_eq!(omarchy_paths::state_root(), "/s");
+    assert_eq!(sigmaos_paths::state_root(), "/s");
     h.set_env("OMAREEL_RECENTS_DIR", OsStr::from_bytes(b"/r\xffx/"));
-    assert_eq!(omarchy_paths::recordings_directory(), "/r\u{fffd}x");
+    assert_eq!(sigmaos_paths::recordings_directory(), "/r\u{fffd}x");
 }

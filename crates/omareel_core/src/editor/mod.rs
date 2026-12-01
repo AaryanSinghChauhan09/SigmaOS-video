@@ -33,7 +33,7 @@
 //!   `exportTo` and the target of `setZoomTarget` are read with `QVariant`'s rules (see
 //!   [`ExportDialogSettings`] and [`ZoomTarget`]).
 //! - `ThemeFonts::setApplicationFont` in `projectMap`, `QQuickWindow::graphicsApi` in
-//!   `softwareRendering`, the clipboard, `xdg-open`, `OmarchyPaths::generateWallpaperThumbnail`
+//!   `softwareRendering`, the clipboard, `xdg-open`, `SigmaOSPaths::generateWallpaperThumbnail`
 //!   (QImage), and the `OMAREEL_*` environment switches. `probeVideo` comes in as
 //!   [`Probes::video`] (normally [`crate::media_probe::probe_video`]), and the Qt side runs
 //!   [`crate::media_probe::probe_frame_times`] for [`Document::set_screen_frame_times`].
@@ -131,7 +131,7 @@ pub enum Effect {
     /// Run [`Document::import_job`] for this source off the GUI thread, then
     /// [`Document::finish_import`].
     StartImport(String),
-    /// `OmarchyPaths::generateWallpaperThumbnail(path, thumbnail)` off the GUI thread, then
+    /// `SigmaOSPaths::generateWallpaperThumbnail(path, thumbnail)` off the GUI thread, then
     /// [`Document::wallpaper_thumbnail_ready`].
     GenerateWallpaperThumbnail {
         path: String,

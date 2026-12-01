@@ -18,7 +18,7 @@ composition supports it. “Partial” calls out a narrower implementation than 
 | Cursor rotation on movement | Done | Horizontal lookback rotation is computed in `crates/omareel_core/src/motion_track.rs` and applied in `src/ui/qml/CursorOverlay.qml` (Dot intentionally does not rotate). |
 | Motion blur for cursor, zoom, and screen movement | Partial | `zoomStyle.motionBlur` applies velocity-scaled stage blur during zoom-centre movement in `src/ui/qml/Composition.qml`. Cursor-only blur and zoom-scale blur are missing. |
 | Background: none | Done | The unframed path is implemented by `src/ui/qml/Composition.qml` and selectable in `src/ui/qml/BackgroundPanel.qml`. |
-| Background: wallpaper | Done | Theme wallpaper discovery is in `crates/omareel_core/src/omarchy_paths.rs`; selection and rendering are in `BackgroundPanel.qml` and `Background.qml`. |
+| Background: wallpaper | Done | Theme wallpaper discovery is in `crates/omareel_core/src/sigmaos_paths.rs`; selection and rendering are in `BackgroundPanel.qml` and `Background.qml`. |
 | Background: gradient | Done | Presets and custom stops are stored by `crates/omareel_core/src/project` and rendered by `src/ui/qml/Background.qml`. |
 | Background: plain colour | Done | `background.color` is exposed by `src/ui/qml/BackgroundPanel.qml` and rendered by `Background.qml`. |
 | Background: image | Done | File selection, persisted path resolution, and cover rendering are in `src/ui/qml/BackgroundPanel.qml`, `crates/omareel_core/src/editor`, and `Background.qml`. |

@@ -4,7 +4,7 @@
 //! standby self-view host), waits for the overlays to leave the recorded output when the capture
 //! exclusion plugin is not there, holds hardware cursors, captures the screen in process
 //! ([`crate::screen_capture`]) or through gpu-screen-recorder (`omareel __record-gsr`, whose
-//! argv[0] Omarchy's REC indicator matches), records audio beside a native capture, samples the
+//! argv[0] SigmaOS's REC indicator matches), records audio beside a native capture, samples the
 //! cursor and the input devices, and runs until SIGUSR1 (stop) or SIGUSR2 (discard). Then it
 //! finishes the video, muxes the audio, writes `input.jsonl`, `capture.json`, `recording.json`
 //! and `thumb.jpg`, says how it went and opens the editor.
@@ -154,14 +154,14 @@ impl Drop for BarLaunch {
 /// `notifyStartFailure(detail)`.
 fn notify_start_failure(detail: &str) {
     run_optional_detached(
-        "omarchy-notification-send",
+        "sigmaos-notification-send",
         &["-u", "critical", "Recording failed", detail],
     );
 }
 
-/// `omarchy-shell -q omarchy.indicators refresh`, so the REC indicator follows.
+/// `sigmaos-shell -q sigmaos.indicators refresh`, so the REC indicator follows.
 fn refresh_indicators() {
-    run_optional_detached("omarchy-shell", &["-q", "omarchy.indicators", "refresh"]);
+    run_optional_detached("sigmaos-shell", &["-q", "sigmaos.indicators", "refresh"]);
 }
 
 /// `failRecorderStartup`: stops sampling, removes a bundle without a video, leaves the reason in
@@ -900,7 +900,7 @@ pub fn daemon_main(arguments: &[String], warn: &dyn Fn(&str)) -> i32 {
     }
     if !capture_loop_failed {
         run_optional_detached(
-            "omarchy-notification-send",
+            "sigmaos-notification-send",
             &[
                 "-t",
                 "3000",
@@ -992,7 +992,7 @@ pub fn daemon_main(arguments: &[String], warn: &dyn Fn(&str)) -> i32 {
         refresh_indicators();
         let name = FileInfo::new(bundle.clone()).complete_base_name();
         run_optional_detached(
-            "omarchy-notification-send",
+            "sigmaos-notification-send",
             &["Recording discarded", name.as_str()],
         );
         write_stderr(&format!(
@@ -1347,7 +1347,7 @@ pub fn daemon_main(arguments: &[String], warn: &dyn Fn(&str)) -> i32 {
             ("Recording saved", name.as_str())
         };
         run_optional_detached(
-            "omarchy-notification-send",
+            "sigmaos-notification-send",
             &[
                 title,
                 body,

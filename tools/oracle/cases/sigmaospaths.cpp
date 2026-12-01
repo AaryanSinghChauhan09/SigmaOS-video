@@ -1,12 +1,12 @@
-// omarchypaths: every function in OmarchyPaths.h over a fake Omarchy tree in the hermetic HOME.
+// sigmaospaths: every function in SigmaOSPaths.h over a fake SigmaOS tree in the hermetic HOME.
 //
-// themeBackgroundGroups() also scans the hard-coded /usr/share/omarchy/themes, which depends on
+// themeBackgroundGroups() also scans the hard-coded /usr/share/sigmaos/themes, which depends on
 // the machine. Its paths are dropped from the dumps here (see README), which is exact because
 // that root is scanned last and the fake tree never links into it.
 
 #include "common.h"
 
-#include "core/OmarchyPaths.h"
+#include "core/SigmaOSPaths.h"
 
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -24,7 +24,7 @@
 
 namespace Oracle {
 
-namespace OP = Omareel::OmarchyPaths;
+namespace OP = Omareel::SigmaOSPaths;
 
 namespace {
 
@@ -65,8 +65,8 @@ bool hermetic(const QString &path)
 
 void buildTree()
 {
-    const QString config = inHome(QStringLiteral(".config/omarchy/themes"));
-    const QString share = inHome(QStringLiteral(".local/share/omarchy/themes"));
+    const QString config = inHome(QStringLiteral(".config/sigmaos/themes"));
+    const QString share = inHome(QStringLiteral(".local/share/sigmaos/themes"));
     for (const char *name : {"b.png", "A.PNG", "c.JPEG", "d.webp", "e.Jpg", ".hidden.png", "notes.txt",
                              "f.gif", "g.png.bak", "\xc3\xbcn\xc3\xaf.png", "space name.jpg"})
         touch(QDir(config).filePath(QStringLiteral("alpha/backgrounds/") + QString::fromUtf8(name)));
@@ -91,7 +91,7 @@ void buildTree()
             QDir(share).filePath(QStringLiteral("zeta/backgrounds/z.jpg")));
     touch(inHome(QStringLiteral("Pictures/outside.png")));
 
-    const QString state = inHome(QStringLiteral(".local/state/omarchy/current"));
+    const QString state = inHome(QStringLiteral(".local/state/sigmaos/current"));
     writeFile(QDir(state).filePath(QStringLiteral("theme.name")), "beta\n");
     for (const char *name : {"current-b.png", "Current-A.jpg", ".hidden.png", "readme.txt"})
         touch(QDir(state).filePath(QStringLiteral("theme/backgrounds/") + QLatin1String(name)));
@@ -171,15 +171,15 @@ QImage pattern(int width, int height)
 
 } // namespace
 
-void runOmarchyPaths(const Context &context)
+void runSigmaOSPaths(const Context &context)
 {
-    qunsetenv("OMAREEL_OMARCHY_STATE_DIR");
+    qunsetenv("OMAREEL_SIGMAOS_STATE_DIR");
     qunsetenv("OMAREEL_RECENTS_DIR");
     const QString xdgCache = qEnvironmentVariable("XDG_CACHE_HOME");
     buildTree();
-    const QString state = inHome(QStringLiteral(".local/state/omarchy/current"));
-    const QString config = inHome(QStringLiteral(".config/omarchy/themes"));
-    const QString share = inHome(QStringLiteral(".local/share/omarchy/themes"));
+    const QString state = inHome(QStringLiteral(".local/state/sigmaos/current"));
+    const QString config = inHome(QStringLiteral(".config/sigmaos/themes"));
+    const QString share = inHome(QStringLiteral(".local/share/sigmaos/themes"));
 
     Text paths;
     dumpState(paths, "default state: background links into a theme folder");
@@ -216,22 +216,22 @@ void runOmarchyPaths(const Context &context)
     dumpState(paths, "no background link");
     QDir(QDir(state).filePath(QStringLiteral("theme"))).removeRecursively();
     dumpState(paths, "no background link and no theme/backgrounds");
-    setEnv("OMAREEL_OMARCHY_STATE_DIR", inHome(QStringLiteral("alt-state")));
-    dumpState(paths, "OMAREEL_OMARCHY_STATE_DIR absolute");
-    setEnv("OMAREEL_OMARCHY_STATE_DIR", inHome(QStringLiteral("alt-state/./")));
-    dumpState(paths, "OMAREEL_OMARCHY_STATE_DIR with ./ and a trailing slash");
-    setEnv("OMAREEL_OMARCHY_STATE_DIR", inHome(QStringLiteral("Pictures/../alt-state")));
-    dumpState(paths, "OMAREEL_OMARCHY_STATE_DIR with ..");
-    setEnv("OMAREEL_OMARCHY_STATE_DIR", QStringLiteral("alt-state"));
-    dumpState(paths, "OMAREEL_OMARCHY_STATE_DIR relative (working directory $HOME)");
-    setEnv("OMAREEL_OMARCHY_STATE_DIR", inHome(QStringLiteral("nowhere")));
-    dumpState(paths, "OMAREEL_OMARCHY_STATE_DIR missing");
-    setEnv("OMAREEL_OMARCHY_STATE_DIR", QString());
-    dumpState(paths, "OMAREEL_OMARCHY_STATE_DIR empty");
-    qunsetenv("OMAREEL_OMARCHY_STATE_DIR");
+    setEnv("OMAREEL_SIGMAOS_STATE_DIR", inHome(QStringLiteral("alt-state")));
+    dumpState(paths, "OMAREEL_SIGMAOS_STATE_DIR absolute");
+    setEnv("OMAREEL_SIGMAOS_STATE_DIR", inHome(QStringLiteral("alt-state/./")));
+    dumpState(paths, "OMAREEL_SIGMAOS_STATE_DIR with ./ and a trailing slash");
+    setEnv("OMAREEL_SIGMAOS_STATE_DIR", inHome(QStringLiteral("Pictures/../alt-state")));
+    dumpState(paths, "OMAREEL_SIGMAOS_STATE_DIR with ..");
+    setEnv("OMAREEL_SIGMAOS_STATE_DIR", QStringLiteral("alt-state"));
+    dumpState(paths, "OMAREEL_SIGMAOS_STATE_DIR relative (working directory $HOME)");
+    setEnv("OMAREEL_SIGMAOS_STATE_DIR", inHome(QStringLiteral("nowhere")));
+    dumpState(paths, "OMAREEL_SIGMAOS_STATE_DIR missing");
+    setEnv("OMAREEL_SIGMAOS_STATE_DIR", QString());
+    dumpState(paths, "OMAREEL_SIGMAOS_STATE_DIR empty");
+    qunsetenv("OMAREEL_SIGMAOS_STATE_DIR");
     symlink(inHome(QStringLiteral("Pictures/outside.png")), QDir(state).filePath(QStringLiteral("background")));
-    QDir().rename(inHome(QStringLiteral(".config/omarchy")), inHome(QStringLiteral(".config/omarchy-away")));
-    QDir().rename(inHome(QStringLiteral(".local/share/omarchy")), inHome(QStringLiteral(".local/share/omarchy-away")));
+    QDir().rename(inHome(QStringLiteral(".config/sigmaos")), inHome(QStringLiteral(".config/sigmaos-away")));
+    QDir().rename(inHome(QStringLiteral(".local/share/sigmaos")), inHome(QStringLiteral(".local/share/sigmaos-away")));
     dumpState(paths, "no theme folders");
     QFile::remove(QDir(state).filePath(QStringLiteral("theme.name")));
     dumpState(paths, "no theme folders and no theme.name");

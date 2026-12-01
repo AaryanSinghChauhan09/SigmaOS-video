@@ -35,7 +35,7 @@ inline QJsonObject defaults(const QString &name, double duration)
         {"zooms", QJsonArray{}},
         {"zoomStyle", QJsonObject{{"spring", spring(2.25, 200.0, 40.0)}, {"snapToEdgesRatio", 0.25},
             {"instantAnimation", false}, {"motionBlur", 0.0}}},
-        {"background", QJsonObject{{"type", "wallpaper"}, {"wallpaper", "omarchy:current"},
+        {"background", QJsonObject{{"type", "wallpaper"}, {"wallpaper", "sigmaos:current"},
             {"gradient", QJsonObject{{"angle", 135.0},
                 {"stops", QJsonArray{QJsonArray{"#ff8a00", 0.0}, QJsonArray{"#e52e71", 1.0}}}}},
             {"color", "#1a1b26"}, {"image", QJsonValue(QJsonValue::Null)}, {"blur", 0.0}}},

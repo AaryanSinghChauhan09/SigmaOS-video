@@ -1,4 +1,4 @@
-# Sourced by the program shims (gpu-screen-recorder, slurp, omarchy-capture-region, pactl, ffmpeg,
+# Sourced by the program shims (gpu-screen-recorder, slurp, sigmaos-capture-region, pactl, ffmpeg,
 # and hyprctl when a replay directory is set): `replay <program> "$@"` answers one call from
 # $OMAREEL_ORACLE_REPLAY_DIR and never returns.
 #

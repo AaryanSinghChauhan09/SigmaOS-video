@@ -1,6 +1,6 @@
 # omareel — engineering spec
 
-A polished screen recorder + editor for Omarchy (Hyprland, Wayland, Arch).
+A polished screen recorder + editor for SigmaOS (Hyprland, Wayland, Arch).
 Records the screen **without** the cursor, records raw mouse/keyboard input separately, then
 renders a beautiful video: padded/rounded frame on a background, a smooth synthetic cursor,
 click effects, and animated zoom-ins that follow the cursor. Exports MP4 or GIF.
@@ -10,7 +10,7 @@ This document is the frozen contract. Implementation runs are scoped to it.
 ## 0. Stack and non-negotiables
 
 - **Language/UI:** C++17, Qt 6.11 (Quick/QML, Controls Material dark, Multimedia, Effects,
-  Svg). Same stack as omacut/omasnap so it feels native on Omarchy. Build with **CMake + Ninja**.
+  Svg). Same stack as omacut/omasnap so it feels native on SigmaOS. Build with **CMake + Ninja**.
   Single binary `omareel` with subcommands.
 - **Capture:** prefer an in-process `ext-image-copy-capture-v1` output session when advertised.
   Create the session with options `0` so cursors are omitted, negotiate XRGB8888 shared memory,
@@ -32,7 +32,7 @@ This document is the frozen contract. Implementation runs are scoped to it.
   disagreements 100 ms apart end the session. Store a position when it moved, and at least 1 sample /
   250 ms as a heartbeat.
 - **Buttons / scroll / keys:** libevdev on `/dev/input/event*` (user is in the `input` group on
-  Omarchy). Open every device that has `EV_KEY` with `BTN_LEFT` or `EV_REL`/`REL_WHEEL` or
+  SigmaOS). Open every device that has `EV_KEY` with `BTN_LEFT` or `EV_REL`/`REL_WHEEL` or
   keyboard keys. If no device can be opened, keep recording without click data and warn.
 - **Encode/decode:** `ffmpeg`/`ffprobe` subprocesses. Never link libav directly.
 - **Time base:** all recorded events carry `CLOCK_MONOTONIC` microseconds. Each capture backend
@@ -41,11 +41,11 @@ This document is the frozen contract. Implementation runs are scoped to it.
 - **Coordinates:** Hyprland gives logical coords. Recording region is chosen in logical coords
   (slurp format). Recorded pixels are physical: `px = (logical - region.x) * monitor.scale`.
   Store scale and region in the bundle; convert once on import to *video pixel* space.
-- **Theme:** read Omarchy accent like omacut: `~/.local/state/omarchy/current/theme/colors.toml`
+- **Theme:** read SigmaOS accent like omacut: `~/.local/state/sigmaos/current/theme/colors.toml`
   keys `accent`, `background`, `foreground` etc. Watch for changes (symlink swap). Fallback
   accent `#7aa2f7`.
 - Runtime deps: `gpu-screen-recorder`, `ffmpeg`, `slurp`, `hyprctl`, `jq` (optional),
-  `omarchy-notification-send` (optional). Build deps: qt6-base, qt6-declarative, qt6-multimedia,
+  `sigmaos-notification-send` (optional). Build deps: qt6-base, qt6-declarative, qt6-multimedia,
   qt6-svg, qt6-shadertools, libevdev, libxkbcommon, libjpeg-turbo, cmake, ninja.
 
 ## 1. CLI
@@ -54,7 +54,7 @@ This document is the frozen contract. Implementation runs are scoped to it.
 omareel                       # open launcher (recent projects / open / record)
 omareel record [opts]         # toggle: start if not recording, else stop
     --fullscreen                # focused monitor
-    --region                    # slurp pick (default: omarchy-capture-region smart if available, else slurp)
+    --region                    # slurp pick (default: sigmaos-capture-region smart if available, else slurp)
     --window                    # slurp with window rects (hyprctl clients) snapping
     --with-desktop-audio --with-microphone-audio
     --with-webcam [--webcam-device=PATH] --no-webcam   # /dev/videoN or a /dev/v4l link
@@ -70,16 +70,16 @@ Compatibility is intentionally narrow: the legacy command remains an alias, firs
 are copied from the legacy config directory, and legacy bundle directories remain readable.
 
 `record` is designed to be bound to a Hyprland key (toggle semantics, like
-`omarchy-capture-screenrecording`). Recording state file: `$XDG_RUNTIME_DIR/omareel/recording.json`
+`sigmaos-capture-screenrecording`). Recording state file: `$XDG_RUNTIME_DIR/omareel/recording.json`
 (pid, bundle path, started_us). On stop: set `stopping` in the state file (the bar and launcher
 show "Saving…"), SIGINT gsr, wait ≤5 s, finalize, write bundle,
-notify via `omarchy-notification-send "Recording saved" --exec omareel edit <bundle>` when
+notify via `sigmaos-notification-send "Recording saved" --exec omareel edit <bundle>` when
 available, and (unless `--no-open`) spawn `omareel edit <bundle>` detached. The notification
 instead says the recording was saved without audio when none could be muxed, or with a silent
 microphone when ffmpeg's `volumedetect` saw only zero samples from it (a real microphone always
 picks up some noise). A microphone missing from `pactl list short sources` at start is replaced
 by the default one, and the start notification says so.
-Also call `omarchy-shell -q omarchy.indicators refresh` if present (it watches gsr pid).
+Also call `sigmaos-shell -q sigmaos.indicators refresh` if present (it watches gsr pid).
 
 ## 2. Bundle format (`Name.omareel/` directory)
 
@@ -175,7 +175,7 @@ monotonic clock and copy-muxed with the video at stop.
   "zoomStyle": {"transitionIn":0.7,"transitionOut":0.7,"easing":"easeInOutCubic",
                 "followSmoothing":0.85,"followDeadZone":0.12,"lookahead":0.0},
   "background": {"type":"wallpaper",          // wallpaper | gradient | color | image | none
-                 "wallpaper":"omarchy:current" ,       // omarchy:current = theme bg, or file path
+                 "wallpaper":"sigmaos:current" ,       // sigmaos:current = theme bg, or file path
                  "gradient":{"angle":135,"stops":[["#ff8a00",0],["#e52e71",1]]},
                  "color":"#1a1b26", "image":null, "blur":0},        // blur 0..100
   "frame": {"padding":0.08,       // fraction of min(outW,outH), 0..0.3
@@ -284,7 +284,7 @@ Exporter pipeline (`crates/omareel_qt/cpp/Exporter`, over `crates/omareel_core/s
 
 ## 5. Editor UI (matches the the reference app layout in the reference screenshot)
 
-- Window: dark, `Material.accent` = Omarchy accent. Min 1100×700.
+- Window: dark, `Material.accent` = SigmaOS accent. Min 1100×700.
 - **Top bar:** project name (editable), undo/redo, "Presets" (save/load style presets to
   `~/.config/omareel/presets/*.json`), **Export** button (accent).
 - **Center:** preview canvas (Composition, letterboxed, keeps output aspect).
@@ -292,8 +292,8 @@ Exporter pipeline (`crates/omareel_qt/cpp/Exporter`, over `crates/omareel_core/s
   Image tabs, blur slider), Shape (padding, roundness, shadow, outside border), Cursor (visible, size,
   smoothing, click effect, hide-when-idle), Zoom (default level, transition, follow smoothing,
   regenerate), Audio (desktop/mic toggles, volume), Export (format, fps, size, quality, gif
-  opts). Wallpaper tab shows the Omarchy theme backgrounds
-  (`~/.local/state/omarchy/current/theme/backgrounds/*`) as thumbnails plus "Pick file…".
+  opts). Wallpaper tab shows the SigmaOS theme backgrounds
+  (`~/.local/state/sigmaos/current/theme/backgrounds/*`) as thumbnails plus "Pick file…".
 - **Bottom toolbar:** aspect dropdown (Auto, Wide 16:9, 4:3, Square, Vertical 9:16, 4:5, 3:2),
   Crop toggle (drag handles on preview), transport (⏮ ▶/⏸ ⏭), split (scissors) at playhead,
   timeline zoom slider.
@@ -328,15 +328,15 @@ crates/omareel_core/src  project (JSON model, load/save, defaults, migrations), 
             (input.jsonl → samples/clicks/keys in video time), cursor_path, motion_track
             (spring smoothing, click ripples), zoom_timeline (auto-zoom generation, targets),
             clip_timeline (output↔source time mapping, split/trim ops), camera_timeline,
-            layout_timeline, keystroke_track, easing, theme (Omarchy colors.toml),
-            omarchy_paths (Omarchy state, wallpapers, recordings directory),
+            layout_timeline, keystroke_track, easing, theme (SigmaOS colors.toml),
+            sigmaos_paths (SigmaOS state, wallpapers, recordings directory),
             recording_preferences (settings.json), microphone_meter, compat (Qt's rules)
 crates/omareel_core/src/editor  the editor's document: project, history, timeline ops,
             playback decisions (crates/omareel_core/src/export: plan, ffmpeg decode/encode pipes)
 crates/omareel_record/src  recorder (daemon, gsr process, ts files, bundle finalize, state
             files), cli (`omareel record` and the IPC commands), screen_capture (Wayland
             capture, encoder), cursor_sampler (Hyprland IPC cursor poller), evdev_listener
-            (libevdev thread), region_picker (slurp / omarchy-capture-region wrapper and monitor
+            (libevdev thread), region_picker (slurp / sigmaos-capture-region wrapper and monitor
             math), capture_exclusion, camera, launcher and recording_bar decisions
 crates/omareel_qt/src/editor.rs the `editor`/`comp` object QML uses (CXX-Qt), over
             crates/omareel_qt/cpp/EditorBase.{h,cpp} (players, timers) and Exporter.{h,cpp}
@@ -352,7 +352,7 @@ assets/     cursors/arrow.svg, icons (Lucide-style inline SVG), gradients.json
 tests/      QtTest: test_editor, test_exporter_smoke, test_cameracapture (fixtures in
             tests/fixtures); the Rust crates' tests and the goldens in tests/golden run as
             ctest's rust test
-pkg/        PKGBUILD, omareel.desktop, omareel.svg, install-omarchy script
+pkg/        PKGBUILD, omareel.desktop, omareel.svg, install-sigmaos script
 docs/
 ```
 
@@ -366,7 +366,7 @@ docs/
   rounded frame, shadow, wallpaper background, smooth cursor, ripple, animated auto-zooms.
   `-o out.gif` works. Export of a 10 s 1080p60 clip finishes in < 30 s on NVENC.
 - **Phase 3 (editor):** full UI above, trim/split, zoom editing, preview parity with export.
-- **Phase 4 (Omarchy polish):** PKGBUILD + install script, desktop entry, notification with
+- **Phase 4 (SigmaOS polish):** PKGBUILD + install script, desktop entry, notification with
   click-to-open, docs with Hyprland keybinding snippet, theme accent live-switching.
 
 ## 8. Amendments from the the reference app reverse-engineering (docs/reference-notes.md)
@@ -455,7 +455,7 @@ Zoom target for a range at time `t`, in normalized cropped-source coordinates:
 - Click effect `circle` (the reference app's default ring; our `ripple` name maps to it): ring of
   radius `16 * cursorSize` px @1080p, line width 2, alpha 0.6, lifetime 450 ms; scale
   `0.2 → 3.5` and alpha knots `[0, .05, .8, 1] → [0, 1, 0, 0]` over the first 150 ms … 450 ms.
-  Ring color: black at 0.6 alpha (the reference app) — we use the Omarchy accent by default with a
+  Ring color: black at 0.6 alpha (the reference app) — we use the SigmaOS accent by default with a
   "ring color" option.
 - `hideWhenIdleMs`: hidden style `{alpha 0, scale 0.8}`, pre-reveal 250 ms before the next move.
 
@@ -466,7 +466,7 @@ frame.padding 0.10 (ratio of the shorter output side), radius 12 @1080p,
 shadow { enabled: true, intensity 0.25, blur 40, distance 10, angle 90 }
 border { enabled:false, width 7, color "#000000", alpha 1.0 } // outside the video edge
 cursor.size 1.5
-background default: type "wallpaper", wallpaper "omarchy:current"
+background default: type "wallpaper", wallpaper "sigmaos:current"
 ```
 
 ### 8.6 Aspect presets and export

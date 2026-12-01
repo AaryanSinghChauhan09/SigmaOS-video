@@ -1,5 +1,5 @@
 //! The oracle's hermetic environment, for the families that read the environment and write
-//! under `$HOME` (project, omarchypaths, theme).
+//! under `$HOME` (project, sigmaospaths, theme).
 //!
 //! `tools/oracle/generate-golden.sh` ran the oracle under `env -i` with only a fresh `HOME`,
 //! `XDG_CONFIG_HOME`, `XDG_CACHE_HOME`, `XDG_STATE_HOME`, `XDG_DATA_HOME`, `XDG_RUNTIME_DIR` (0700)

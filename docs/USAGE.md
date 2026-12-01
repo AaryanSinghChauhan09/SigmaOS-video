@@ -2,7 +2,7 @@
 
 ## Name
 
-`omareel` — record and edit polished Omarchy screen videos.
+`omareel` — record and edit polished SigmaOS screen videos.
 
 ## Synopsis
 
@@ -68,7 +68,7 @@ says so when the recording has no audio, or when the microphone recorded only di
 An active recording can be stopped in any of these ways:
 
 - Click **Stop** on the recording bar. It reads **Saving…** until the recording is finalized.
-- Click the REC indicator in the Omarchy bar.
+- Click the REC indicator in the SigmaOS bar.
 - Run `omareel record` or `omareel record --stop` again; the toggle form is intended for
   keybinds.
 - Run `omareel record --cancel` to stop and discard the recording instead of saving it.

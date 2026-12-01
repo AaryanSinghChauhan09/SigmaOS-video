@@ -8,7 +8,7 @@ set(OMAREEL_HYPRLAND_HEADERS /usr/include/hyprland CACHE PATH "Matching packaged
 # More Hyprland versions to build the plugin for, each a prefix holding include/hyprland and the
 # include/aquamarine, include/hyprutils and include/hyprgraphics it was built with (unpacked from
 # those packages). Each build goes to hyprland-<version>/ and the app loads the one whose commit
-# matches the running Hyprland. Used to cover Omarchy's stable channel while it is a Hyprland
+# matches the running Hyprland. Used to cover SigmaOS's stable channel while it is a Hyprland
 # minor behind edge.
 set(OMAREEL_EXTRA_HYPRLAND_SDKS "" CACHE STRING "Prefixes of other Hyprland versions' headers")
 

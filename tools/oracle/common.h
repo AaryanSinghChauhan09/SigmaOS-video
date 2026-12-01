@@ -84,7 +84,7 @@ void runInputLog(const Context &context);
 void runCursorPath(const Context &context);
 void runZoomTimeline(const Context &context);
 void runProject(const Context &context);
-void runOmarchyPaths(const Context &context);
+void runSigmaOSPaths(const Context &context);
 void runTheme(const Context &context);
 void runClipTimeline(const Context &context);
 void runCameraTimeline(const Context &context);

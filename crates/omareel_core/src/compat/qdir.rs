@@ -3339,7 +3339,7 @@ pub(crate) mod tests {
             sha256_hex(&pattern),
             "a8af099bf2e878609558dbf69d8f88f4a31040a8cf84b549a0cfa912f12ffc3f"
         );
-        // OmarchyPaths::wallpaperThumbnailPath's identity: path, size and mtime joined by NULs.
+        // SigmaOSPaths::wallpaperThumbnailPath's identity: path, size and mtime joined by NULs.
         assert_eq!(
             sha256_hex(b"/tmp/x.png\x001234\x001700000000000"),
             "e936cec272a0d94f07ffca129507571c9d1d725bcd5fbc3e0159eaad4ed3e274"

@@ -52,17 +52,17 @@ jobs:
           gpu-screen-recorder hicolor-icon-theme
 
       # The capture-exclusion plugin compiles against the compositor headers and
-      # only loads on the exact Hyprland commit it was built for. Omarchy ships
-      # its own Hyprland build for aarch64, so take it from the Omarchy package
-      # repository there; x86_64 uses the Arch package Omarchy also uses. If no
+      # only loads on the exact Hyprland commit it was built for. SigmaOS ships
+      # its own Hyprland build for aarch64, so take it from the SigmaOS package
+      # repository there; x86_64 uses the Arch package SigmaOS also uses. If no
       # Hyprland is installable, the package ships without the plugin and the
       # app uses its overlay fallback.
       - name: Install Hyprland headers (best effort)
         run: |
           if [ "${{ matrix.arch }}" = aarch64 ]; then
-            # Omarchy's repository must precede core/extra so its Hyprland stack
+            # SigmaOS's repository must precede core/extra so its Hyprland stack
             # (hyprland, hyprland-guiutils, hyprtoolkit) is chosen as a set.
-            sed -i '/^\[core\]$/i [omarchy]\nSigLevel = Optional TrustAll\nServer = https://pkgs.omarchy.org/edge/$arch\n' /etc/pacman.conf
+            sed -i '/^\[core\]$/i [sigmaos]\nSigLevel = Optional TrustAll\nServer = https://pkgs.sigmaos.org/edge/$arch\n' /etc/pacman.conf
             pacman -Sy --noconfirm
           fi
           pacman -S --noconfirm --needed hyprland && pacman -Q hyprland \

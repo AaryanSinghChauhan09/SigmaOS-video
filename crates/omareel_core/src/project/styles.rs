@@ -39,7 +39,7 @@ impl Default for Background {
     fn default() -> Background {
         Background {
             type_: "wallpaper".into(),
-            wallpaper: "omarchy:current".into(),
+            wallpaper: "sigmaos:current".into(),
             gradient: Gradient::default(),
             color: QColor::parse("#1a1b26"),
             image: String::new(),

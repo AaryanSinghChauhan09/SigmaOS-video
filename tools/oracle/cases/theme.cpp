@@ -1,4 +1,4 @@
-// theme: Omareel::Theme's properties for every Omarchy theme and the crafted theme states.
+// theme: Omareel::Theme's properties for every SigmaOS theme and the crafted theme states.
 
 #include "common.h"
 
@@ -51,7 +51,7 @@ void dumpTheme(Text &out, const Omareel::Theme &theme)
             }
 }
 
-// A state directory as Omarchy lays it out: theme.name next to theme/colors.toml and
+// A state directory as SigmaOS lays it out: theme.name next to theme/colors.toml and
 // theme/shell.toml. Files missing from the corpus case stay missing.
 QString makeState(const Context &context, const QString &group, const QString &name, const QString &source)
 {
@@ -93,7 +93,7 @@ void runTheme(const Context &context)
     out.row({"bundledUiFamily()", quote(Omareel::Theme::bundledUiFamily())});
 
     const auto runCase = [&](const QByteArray &label, const QString &state, const Environment &environment) {
-        qputenv("OMAREEL_OMARCHY_STATE_DIR", state.toUtf8());
+        qputenv("OMAREEL_SIGMAOS_STATE_DIR", state.toUtf8());
         applyEnvironment(environment);
         Omareel::Theme theme;
         out << "== " << label << "\n";
@@ -166,7 +166,7 @@ void runTheme(const Context &context)
     {
         const QString state = makeState(context, QStringLiteral("reload"), QStringLiteral("tokyo-night"),
                                         QDir(context.corpus).filePath(QStringLiteral("themes/tokyo-night")));
-        qputenv("OMAREEL_OMARCHY_STATE_DIR", state.toUtf8());
+        qputenv("OMAREEL_SIGMAOS_STATE_DIR", state.toUtf8());
         applyEnvironment({"", {{"OMAREEL_ORACLE_HYPRCTL_OUTPUT", R"({"int": 14})"}}});
         Omareel::Theme theme;
         out << "== reload: constructed with tokyo-night and hyprctl int 14\n";
@@ -189,7 +189,7 @@ void runTheme(const Context &context)
         out << "== reload: state directory removed, default hyprctl\n";
         dumpTheme(out, theme);
     }
-    qunsetenv("OMAREEL_OMARCHY_STATE_DIR");
+    qunsetenv("OMAREEL_SIGMAOS_STATE_DIR");
     applyEnvironment({});
     writeFile(QDir(context.output).filePath(QStringLiteral("cases.txt")), out.data());
 }

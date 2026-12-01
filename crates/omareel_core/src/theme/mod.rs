@@ -1,4 +1,4 @@
-//! The interface palette derived from the Omarchy theme (`Theme`).
+//! The interface palette derived from the SigmaOS theme (`Theme`).
 
 mod palette;
 pub mod toml;
@@ -7,9 +7,9 @@ pub use palette::{Palette, Values, rounding_from_hyprctl};
 
 use crate::compat::qprocess;
 use crate::compat::qround::{q_bound, q_round};
-use crate::omarchy_paths;
+use crate::sigmaos_paths;
 
-/// The theme files Theme reads, from the Omarchy state directory.
+/// The theme files Theme reads, from the SigmaOS state directory.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Sources {
     pub colors: Values,
@@ -19,11 +19,11 @@ pub struct Sources {
 
 impl Sources {
     pub fn read() -> Sources {
-        let theme = crate::compat::qdir::file_path(&omarchy_paths::state_root(), "theme");
+        let theme = crate::compat::qdir::file_path(&sigmaos_paths::state_root(), "theme");
         Sources {
             colors: toml::read(&crate::compat::qdir::file_path(&theme, "colors.toml")),
             shell: toml::read(&crate::compat::qdir::file_path(&theme, "shell.toml")),
-            theme_name: omarchy_paths::current_theme_name(),
+            theme_name: sigmaos_paths::current_theme_name(),
         }
     }
 }
@@ -35,14 +35,14 @@ pub struct Theme {
     pub palette: Palette,
     /// The interface face: what main() resolved, the bundled Inter, or "sans-serif".
     pub font_family: String,
-    /// The Omarchy monospace, for numbers, timecodes and keys.
+    /// The SigmaOS monospace, for numbers, timecodes and keys.
     pub mono_family: String,
     pub theme_name: String,
     pub radius: i32,
 }
 
 impl Theme {
-    /// A theme loaded from the current Omarchy theme. `font_family` is the interface face, if
+    /// A theme loaded from the current SigmaOS theme. `font_family` is the interface face, if
     /// one was found.
     pub fn new(font_family: Option<String>) -> Theme {
         let mut theme = Theme {
@@ -168,7 +168,7 @@ impl From<i32> for Radii {
 /// and the two files.
 pub fn watched_paths() -> Vec<String> {
     use crate::compat::qdir;
-    let current = omarchy_paths::state_root();
+    let current = sigmaos_paths::state_root();
     let theme = qdir::file_path(&current, "theme");
     vec![
         qdir::FileInfo::new(current.as_str()).absolute_path(),
@@ -184,7 +184,7 @@ pub fn watched_paths() -> Vec<String> {
 pub fn render_colors() -> (crate::compat::qcolor::QColor, crate::compat::qcolor::QColor) {
     use crate::compat::qcolor::QColor;
     let colors = toml::read(&crate::compat::qdir::file_path(
-        &omarchy_paths::state_root(),
+        &sigmaos_paths::state_root(),
         "theme/colors.toml",
     ));
     let color =
@@ -198,7 +198,7 @@ pub fn render_colors() -> (crate::compat::qcolor::QColor, crate::compat::qcolor:
 /// shell.toml's `[font] base-size` (`^\s*base-size\s*=\s*(\d+)` inside `[font]`), at least
 /// 1, or 12 when there is none.
 pub fn shell_font_base_size() -> i32 {
-    let path = crate::compat::qdir::file_path(&omarchy_paths::state_root(), "theme/shell.toml");
+    let path = crate::compat::qdir::file_path(&sigmaos_paths::state_root(), "theme/shell.toml");
     let Ok(bytes) = crate::compat::qfile::read_all(path) else {
         return 12;
     };

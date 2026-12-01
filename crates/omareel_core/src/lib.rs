@@ -17,7 +17,7 @@ pub mod media_av;
 pub mod media_probe;
 pub mod microphone_meter;
 pub mod motion_track;
-pub mod omarchy_paths;
+pub mod sigmaos_paths;
 pub mod probe;
 pub mod project;
 pub mod recording_preferences;

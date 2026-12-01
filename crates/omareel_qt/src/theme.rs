@@ -1,7 +1,7 @@
 //! The `theme` object QML reads its colours, fonts and spacing from (`Theme`).
 //!
 //! The palette is computed by `omareel_core::theme`; this object holds it as Qt values and
-//! reloads it when the Omarchy theme changes. `ThemeBase` (src/plumbing) watches the files
+//! reloads it when the SigmaOS theme changes. `ThemeBase` (src/plumbing) watches the files
 //! and asks for the reload, and owns the font calls that need a QGuiApplication.
 
 use core::pin::Pin;

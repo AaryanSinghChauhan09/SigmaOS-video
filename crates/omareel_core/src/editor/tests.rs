@@ -1763,7 +1763,7 @@ fn set_project_value_takes_every_value_qml_sends() {
 fn project_map_types_match_to_variant_map() {
     let world = World::new("editor-map");
     let mut qt = world.open(&world.bundle("editor.omareel"));
-    // The default background is the current Omarchy wallpaper, which depends on the machine.
+    // The default background is the current SigmaOS wallpaper, which depends on the machine.
     qt.run(|d| d.set_project_value("background.type", "color".into(), false));
     qt.seek(1.0);
     qt.run(Document::split_at_playhead);

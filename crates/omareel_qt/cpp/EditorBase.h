@@ -129,7 +129,7 @@ void exportSettings(const QVariantMap &settings, int &fps, int &height, QString 
 bool softwareRendering();
 void copyToClipboard(const QString &text);
 void openFolder(const QString &directory);
-// OmarchyPaths::generateWallpaperThumbnail: a 400x240 JPEG of the wallpaper, unless one is there.
+// SigmaOSPaths::generateWallpaperThumbnail: a 400x240 JPEG of the wallpaper, unless one is there.
 // Safe off the GUI thread.
 bool generateWallpaperThumbnail(const QString &wallpaperPath, const QString &thumbnailPath);
 } // namespace EditorShims

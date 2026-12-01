@@ -31,7 +31,7 @@ use crate::input_log::InputLog;
 use crate::keystroke_track::KeystrokeTrack;
 use crate::media_probe::{self, VideoInfo};
 use crate::motion_track::MotionTrack;
-use crate::omarchy_paths;
+use crate::sigmaos_paths;
 use crate::project::{Clip, Project};
 use crate::zoom_timeline;
 use composition::{CompositionState, Sources};
@@ -552,14 +552,14 @@ impl ExportJob {
     }
 
     /// The local image the background draws, "" for none: the project's image, or its
-    /// wallpaper, "omarchy:current" being the wallpaper Omarchy shows now.
+    /// wallpaper, "sigmaos:current" being the wallpaper SigmaOS shows now.
     pub fn background_image(&self) -> String {
         let background = &self.project.background;
         if background.type_ == "image" {
             background.image.clone()
         } else if background.type_ == "wallpaper" {
-            if background.wallpaper == "omarchy:current" {
-                omarchy_paths::current_background()
+            if background.wallpaper == "sigmaos:current" {
+                sigmaos_paths::current_background()
             } else {
                 background.wallpaper.clone()
             }

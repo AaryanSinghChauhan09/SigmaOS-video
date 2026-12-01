@@ -3,8 +3,8 @@
 
 The oracle reads these files; it never generates inputs itself, so the Rust tests can read the
 same inputs. Everything here is deterministic (fixed seeds), and running the script again must
-leave `git status` clean. The Omarchy themes, the historical project files and the real ffprobe
-recordings come from import-omarchy-themes.sh, make-historical-projects.sh and record-ffprobe.sh
+leave `git status` clean. The SigmaOS themes, the historical project files and the real ffprobe
+recordings come from import-sigmaos-themes.sh, make-historical-projects.sh and record-ffprobe.sh
 instead.
 
 Usage: make-corpus.py [corpus-dir]   (default: tests/golden/corpus next to this script)
@@ -1647,8 +1647,8 @@ def make_tool_answers() -> None:
     def layers(monitors: dict) -> str:
         return pretty({name: {"levels": levels} for name, levels in monitors.items()})
 
-    clean = {"0": [layer("omarchy-background")], "1": [], "2": [layer("waybar")], "3": []}
-    ours = {"0": [layer("omarchy-background")], "2": [layer("omareel-bar")], "3": []}
+    clean = {"0": [layer("sigmaos-background")], "1": [], "2": [layer("waybar")], "3": []}
+    ours = {"0": [layer("sigmaos-background")], "2": [layer("omareel-bar")], "3": []}
     crafted(hyprctl / "layers", {
         "clean-two.json": layers({"DP-1": clean, "HDMI-A-1": clean}),
         "overlay-on-dp1.json": layers({"DP-1": ours, "HDMI-A-1": clean}),
@@ -2072,10 +2072,10 @@ def make_regionpicker() -> None:
                                                                  stdout_file=file, **extra)
     window_answers = [answer(["hyprctl", "-j", "activeworkspace"], None, stdout_file=f"{workspaces}/crafted-one.json"),
                       answer(["hyprctl", "-j", "clients"], None, stdout_file=f"{clients}/crafted-mixed.json")]
-    region = ["omarchy-capture-region", "smart", "--match-monitor"]
+    region = ["sigmaos-capture-region", "smart", "--match-monitor"]
     slurp = ["slurp", "-f", "%x,%y %wx%h"]
     window = ["slurp", "-r", "-f", "%x,%y %wx%h"]
-    no_omarchy = ["hyprctl", "slurp", "gpu-screen-recorder"]
+    no_sigmaos = ["hyprctl", "slurp", "gpu-screen-recorder"]
     gsr_env = {"OMAREEL_CAPTURE": "gsr"}
     two_options = gsr_options("crafted-two-monitors.txt")
     pick = {
@@ -2116,22 +2116,22 @@ def make_regionpicker() -> None:
                                          "answers": [monitors_answer(), answer(region, "10,20 300x200\n", 130)]},
         "region unparsable": {"mode": "Region", "answers": [monitors_answer(), answer(region, "  what is this  \n")]},
         "region empty answer": {"mode": "Region", "answers": [monitors_answer(), answer(region, "")]},
-        "region slurp": {"mode": "Region", "programs": no_omarchy,
+        "region slurp": {"mode": "Region", "programs": no_sigmaos,
                          "answers": [monitors_answer(), *window_answers, answer(slurp, "10,20 300x200\n", stdin=True)]},
-        "region slurp click on window": {"mode": "Region", "programs": no_omarchy,
+        "region slurp click on window": {"mode": "Region", "programs": no_sigmaos,
                                          "answers": [monitors_answer(), *window_answers,
                                                      answer(slurp, "500,400 2x2\n", stdin=True)]},
-        "region slurp click on hidden window": {"mode": "Region", "programs": no_omarchy,
+        "region slurp click on hidden window": {"mode": "Region", "programs": no_sigmaos,
                                                 "answers": [monitors_answer(), *window_answers,
                                                             answer(slurp, "50,50 1x1\n", stdin=True)]},
-        "region slurp click outside windows": {"mode": "Region", "programs": no_omarchy,
+        "region slurp click outside windows": {"mode": "Region", "programs": no_sigmaos,
                                                "answers": [monitors_answer(), *window_answers,
                                                            answer(slurp, "2500,1000 1x1\n", stdin=True)]},
-        "region slurp without workspace": {"mode": "Region", "programs": no_omarchy,
+        "region slurp without workspace": {"mode": "Region", "programs": no_sigmaos,
                                            "answers": [monitors_answer(),
                                                        answer(["hyprctl", "-j", "activeworkspace"], "", 1),
                                                        answer(slurp, "500,400 1x1\n", stdin=True)]},
-        "region slurp clients fail": {"mode": "Region", "programs": no_omarchy,
+        "region slurp clients fail": {"mode": "Region", "programs": no_sigmaos,
                                       "answers": [monitors_answer(), window_answers[0],
                                                   answer(["hyprctl", "-j", "clients"], "", 1),
                                                   answer(slurp, "500,400 1x1\n", stdin=True)]},

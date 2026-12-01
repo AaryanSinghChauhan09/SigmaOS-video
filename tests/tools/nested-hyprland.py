@@ -46,7 +46,7 @@ env.update(XDG_RUNTIME_DIR=str(runtime), WAYLAND_DISPLAY=str(outer_socket),
 # Keep test notifications and indicator refreshes away from the desktop bus.
 stubs = root / 'bin'
 stubs.mkdir(exist_ok=True)
-for name in ('omarchy-notification-send', 'omarchy-shell'):
+for name in ('sigmaos-notification-send', 'sigmaos-shell'):
     stub = stubs / name
     stub.write_text('#!/bin/sh\nexit 0\n')
     stub.chmod(0o755)

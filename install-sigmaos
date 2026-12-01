@@ -19,8 +19,8 @@ while IFS= read -r package; do
 done < <(pacman -T "${packages[@]}" 2>/dev/null || true)
 
 if ((${#missing[@]})); then
-  if command -v omarchy-pkg-add >/dev/null 2>&1; then
-    omarchy-pkg-add "${missing[@]}"
+  if command -v sigmaos-pkg-add >/dev/null 2>&1; then
+    sigmaos-pkg-add "${missing[@]}"
   elif ((EUID == 0)); then
     pacman -S --needed "${missing[@]}"
   elif command -v sudo >/dev/null 2>&1; then

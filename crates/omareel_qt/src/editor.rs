@@ -455,7 +455,7 @@ pub mod qobject {
         #[qinvokable]
         fn copy_path(self: &Editor, path: &QString);
         #[qinvokable]
-        fn refresh_omarchy_theme(self: Pin<&mut Editor>);
+        fn refresh_sigmaos_theme(self: Pin<&mut Editor>);
         #[qinvokable]
         fn trace_input(self: &Editor, object_name: &QString, phase: &QString, x: f64, y: f64);
 
@@ -1759,8 +1759,8 @@ impl qobject::Editor {
         self.edit(|document| document.delete_preset(&name));
     }
 
-    fn refresh_omarchy_theme(self: Pin<&mut Self>) {
-        self.edit(Document::refresh_omarchy_theme);
+    fn refresh_sigmaos_theme(self: Pin<&mut Self>) {
+        self.edit(Document::refresh_sigmaos_theme);
     }
 
     // ---------------------------------------------------------------------------------------

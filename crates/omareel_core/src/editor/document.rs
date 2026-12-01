@@ -447,7 +447,7 @@ impl Document {
     }
 
     /// Changes whenever the C++ invalidated its `projectMap` cache (every edit, and
-    /// `refreshOmarchyTheme`): the Qt side keeps its converted [`Document::project_map`] until
+    /// `refreshSigmaOSTheme`): the Qt side keeps its converted [`Document::project_map`] until
     /// this moves.
     pub fn project_map_revision(&self) -> u64 {
         self.project_map_revision
@@ -932,8 +932,8 @@ impl Document {
         }
     }
 
-    /// `refreshOmarchyTheme()`: the theme or wallpapers changed on disk.
-    pub fn refresh_omarchy_theme(&mut self) {
+    /// `refreshSigmaOSTheme()`: the theme or wallpapers changed on disk.
+    pub fn refresh_sigmaos_theme(&mut self) {
         self.wallpapers.borrow_mut().valid = false;
         self.project_map_revision += 1;
         self.emit(Effect::WallpapersChanged);

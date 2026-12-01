@@ -1,7 +1,7 @@
 // regionpicker: src/record/RegionPicker.cpp, included whole so its file-static helpers (monitors,
 // captureOptions, capturableMonitor, parseRect, monitorFor, windowRectangles, snapToWindow) run as
 // the tag has them, and RegionPicker::pick end to end with hyprctl, gpu-screen-recorder, slurp and
-// omarchy-capture-region answered by the replay shims. tests/golden/README.md, regionpicker.
+// sigmaos-capture-region answered by the replay shims. tests/golden/README.md, regionpicker.
 
 #include "record/RegionPicker.cpp"
 

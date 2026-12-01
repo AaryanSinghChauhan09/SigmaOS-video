@@ -28,7 +28,7 @@
 //! cliptimeline, cameratimeline and keystroketrack only add, multiply, divide and compare), and
 //! runs on every architecture.
 //!
-//! The project, omarchypaths, theme, recordingpreferences and mediaprobe families read the
+//! The project, sigmaospaths, theme, recordingpreferences and mediaprobe families read the
 //! environment and write under `$HOME` (mediaprobe runs the ffprobe shim); `hermetic` rebuilds
 //! the oracle's hermetic world for them (fresh `HOME` and XDG directories, the golden shims
 //! first on `PATH`, `umask 022`, `$HOME` as the working directory), one test at a time behind a
@@ -58,7 +58,7 @@ mod mediaprobe;
 mod microphone;
 #[cfg(target_arch = "x86_64")]
 mod motiontrack;
-mod omarchypaths;
+mod sigmaospaths;
 mod project;
 mod qcolor;
 mod qjson;
