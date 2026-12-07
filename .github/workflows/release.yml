@@ -4,7 +4,7 @@ name: Build and release
 # packages are attached to the workflow run. Tags (v*) also attach them to the release.
 on:
   push:
-    branches: [master]
+    branches: [master, main]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
