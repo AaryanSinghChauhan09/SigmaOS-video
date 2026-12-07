@@ -10,8 +10,8 @@ use crate::recorder::state;
 use omareel_core::compat::qdir;
 use omareel_core::compat::qjson::Object;
 use omareel_core::compat::qnumber;
-use omareel_core::sigmaos_paths;
 use omareel_core::recording_preferences::RecordingPreferences;
+use omareel_core::sigmaos_paths;
 use std::io::Write;
 
 /// `usage(error)`: the error and the help on `err`, status 2.

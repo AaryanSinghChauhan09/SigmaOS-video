@@ -58,12 +58,12 @@ mod mediaprobe;
 mod microphone;
 #[cfg(target_arch = "x86_64")]
 mod motiontrack;
-mod sigmaospaths;
 mod project;
 mod qcolor;
 mod qjson;
 mod qnumber;
 mod qround;
 mod recordingpreferences;
+mod sigmaospaths;
 mod theme;
 mod zoomtimeline;
