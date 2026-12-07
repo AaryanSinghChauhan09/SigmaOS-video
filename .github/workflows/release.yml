@@ -63,7 +63,8 @@ jobs:
             # SigmaOS's repository must precede core/extra so its Hyprland stack
             # (hyprland, hyprland-guiutils, hyprtoolkit) is chosen as a set.
             sed -i '/^\[core\]$/i [sigmaos]\nSigLevel = Optional TrustAll\nServer = https://pkgs.sigmaos.org/edge/$arch\n' /etc/pacman.conf
-            pacman -Sy --noconfirm
+            # pkgs.sigmaos.org may not resolve yet; Hyprland is best-effort below.
+            pacman -Sy --noconfirm || true
           fi
           pacman -S --noconfirm --needed hyprland && pacman -Q hyprland \
             || echo "::warning::Hyprland is not installable here; packaging without the capture-exclusion plugin"

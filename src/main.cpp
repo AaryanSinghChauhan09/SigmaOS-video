@@ -803,7 +803,7 @@ int main(int argc, char **argv)
         engine.rootContext()->setContextProperty(QStringLiteral("theme"), &theme);
         engine.rootContext()->setContextProperty(QStringLiteral("editor"), &editor);
         engine.rootContext()->setContextProperty(QStringLiteral("comp"), &editor);
-        QObject::connect(&theme, &Theme::sourceChanged, &editor, &Editor::refreshSigmaOSTheme);
+        QObject::connect(&theme, &Theme::sourceChanged, &editor, &Editor::refreshSigmaosTheme);
         engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Omareel/Main.qml")));
         if (engine.rootObjects().isEmpty()) return 2;
         if (qEnvironmentVariableIntValue("OMAREEL_PREVIEW_STATS") == 1)
