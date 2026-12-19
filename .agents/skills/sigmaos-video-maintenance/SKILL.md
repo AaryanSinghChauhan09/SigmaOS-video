@@ -1,6 +1,6 @@
 ---
 name: sigmaos-video-maintenance
-description: Maintain SigmaOS-video (sigmaos): Maintain SigmaOS-video implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-video (sigmaos): Maintain SigmaOS-video implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-video Maintenance & Parity Skill
