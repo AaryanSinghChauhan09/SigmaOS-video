@@ -1,5 +1,6 @@
 [component]
 name = "sigmaos-video"
+description = "> Forked from SigmaOS/omareel (MIT). See `SIGMAOS_FORK.md`"
 id = "sigmaos-video"
 kind = "component"
 license = "GPL-3.0-or-later"
