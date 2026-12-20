@@ -1,6 +1,6 @@
 # SigmaOS-video
 
-SigmaOS -video component.
+> Forked from SigmaOS/omareel (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
