@@ -1,6 +1,6 @@
 # SigmaOS-video Component Wiki
 
-SigmaOS SigmaOS-video component
+Omareel - native screen recorder/editor for SigmaOS and Hyprland: synthetic cursor, click effects, rounded framing
 
 ## Overview
 
