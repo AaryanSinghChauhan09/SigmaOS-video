@@ -7,7 +7,6 @@ screen without the system cursor, records pointer and keyboard activity separate
 renders a smooth synthetic cursor, click effects, rounded framing, backgrounds, and automatic
 cursor-following zooms. Finished projects export to MP4 or GIF.
 
-> Screenshot placeholder — editor screenshot coming soon.
 
 ## Features
 
