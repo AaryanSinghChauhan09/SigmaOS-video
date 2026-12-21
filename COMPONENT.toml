@@ -1,6 +1,6 @@
 [component]
 name = "sigmaos-video"
-description = "> Forked from SigmaOS/omareel (MIT). See `SIGMAOS_FORK.md`"
+description = "screen recording component for SigmaOS"
 id = "sigmaos-video"
 kind = "component"
 license = "GPL-3.0-or-later"
