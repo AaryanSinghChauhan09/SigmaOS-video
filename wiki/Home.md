@@ -2,7 +2,7 @@
 
 ## Overview
 
-`SigmaOS-video` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-video` — Omareel - native screen recorder/editor for SigmaOS and Hyprland: synthetic cursor, click effects, rounded framing. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
