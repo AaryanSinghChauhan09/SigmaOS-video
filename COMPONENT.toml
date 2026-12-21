@@ -1,6 +1,6 @@
 [component]
 name = "sigmaos-video"
-description = "screen recording component for SigmaOS"
+description = "Omareel - native screen recorder/editor for SigmaOS and Hyprland: synthetic cursor, click effects, rounded framing"
 id = "sigmaos-video"
 kind = "component"
 license = "GPL-3.0-or-later"
