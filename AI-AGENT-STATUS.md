@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-video
 - **Description:** > Forked from SigmaOS/omareel (MIT). See `SIGMAOS_FORK.md`
-- **Implementation:** No source files detected (meta/docs only)
+- **Implementation:** Rust — 140 source file(s), ~59835 LOC + 13 shell script(s), ~698 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: fix broken See-Also links to nonexistent repos (2026-12-21)
+- **Last commit:** docs: drop stale screenshot placeholder note (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
