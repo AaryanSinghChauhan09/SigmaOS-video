@@ -1,12 +1,9 @@
 # SigmaOS Omareel
 
-> Forked from SigmaOS/omareel (MIT). See `SIGMAOS_FORK.md`.
-
 Omareel is a native screen recorder and editor for SigmaOS and Hyprland. It captures the
 screen without the system cursor, records pointer and keyboard activity separately, and then
 renders a smooth synthetic cursor, click effects, rounded framing, backgrounds, and automatic
 cursor-following zooms. Finished projects export to MP4 or GIF.
-
 
 ## Features
 

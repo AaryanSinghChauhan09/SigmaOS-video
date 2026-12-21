@@ -1,7 +1,5 @@
 # SigmaOS-video
 
-> Forked from SigmaOS/omareel (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-video` is a SigmaOS component repository. It follows the fleet-wide
