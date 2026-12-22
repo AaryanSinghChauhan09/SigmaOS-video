@@ -8,7 +8,7 @@ SigmaOS-video is a SigmaOS component. **Kind:** component · **Category:** sigma
 
 **Provides:** (none declared)
 
-**Depends on:** (none)
+**Depends on:** `SigmaOS-system`
 
 **License:** GPL-3.0-or-later · **Maturity:** Implemented
 
