@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** screen recording component for SigmaOS
+- **Description:** Omareel - native screen recorder/editor for SigmaOS and Hyprland: synthetic cursor, click effects, rounded framing
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-video` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
