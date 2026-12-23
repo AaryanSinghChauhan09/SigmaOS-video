@@ -1,5 +1,5 @@
 [component]
-name = "sigmaos-video"
+name = "SigmaOS-video"
 description = "Omareel - native screen recorder/editor for SigmaOS and Hyprland: synthetic cursor, click effects, rounded framing"
 id = "sigmaos-video"
 kind = "component"
